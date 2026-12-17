@@ -420,11 +420,15 @@ test.describe('Suite 03 — R-03, R-04, R-05 (P1): P2P, QR EMVCo, 2FA >= 300, Li
   });
 
   test('TC-034 — Reinicio de limite diario exactamente a medianoche America/Lima UTC-5', async ({ request }) => {
-    await qaClock(request, { set_iso: '2026-12-16T23:59:50-05:00' });
+    const clk = await qaClock(request, { reset: true });
+    const todayLima = clk.server_time_utc5.slice(0, 10);
+    const tomorrowLima = new Date(Date.parse(`${todayLima}T12:00:00Z`) + 86_400_000).toISOString().slice(0, 10);
+
+    await qaClock(request, { set_iso: `${todayLima}T23:59:50-05:00` });
     const login = await apiLogin(request, '70000003', '734190', 'DEV-AND-003');
     const hdr = () => authHeaders(login.body.access_token, 'DEV-AND-003', { 'Idempotency-Key': randomUUID() });
 
-    // Consumir hasta 2000 a las 23:59:50 UTC-5 (seed previo fue -3h, mismo dia 16)
+    // Consumir hasta S/ 2,000.00 a las 23:59:50 UTC-5 del dia Lima actual (seed = 1,500 + 500 = 2,000)
     await request.post(`${API_URL}/v1/transfers`, {
       headers: hdr(),
       data: {
@@ -437,13 +441,13 @@ test.describe('Suite 03 — R-03, R-04, R-05 (P1): P2P, QR EMVCo, 2FA >= 300, Li
       },
     });
 
-    await qaClock(request, { set_iso: '2026-12-16T23:59:59-05:00' });
+    await qaClock(request, { set_iso: `${todayLima}T23:59:59-05:00` });
     const r2359 = await request.post(`${API_URL}/v1/transfers`, {
       headers: hdr(),
       data: { channel: 'P2P_CELULAR', recipient_phone: '900000002', destination_wallet: 'Plin', amount_pen: '50.00' },
     });
 
-    await qaClock(request, { set_iso: '2026-12-17T00:00:01-05:00' });
+    await qaClock(request, { set_iso: `${tomorrowLima}T00:00:01-05:00` });
     const r0000 = await request.post(`${API_URL}/v1/transfers`, {
       headers: hdr(),
       data: { channel: 'P2P_CELULAR', recipient_phone: '900000002', destination_wallet: 'Plin', amount_pen: '50.00' },

@@ -290,10 +290,12 @@ class KunturPayStore {
         ops_locked_until_ms: null,
       });
 
-      // Si el usuario tiene acumulado diario inicial (ej. usr_003 con S/ 1,500.00), sembrarlo en el dia Lima actual
+      // Si el usuario tiene acumulado diario inicial (ej. usr_003 con S/ 1,500.00), sembrarlo siempre en el dia Lima actual
       const initialDaily = penToCents(u.acumulado_diario_pen);
       if (initialDaily > 0) {
-        const seedParts = this.limaParts(this.nowMs() - 3 * 3600 * 1000);
+        const todayLima = this.limaParts().day;
+        const seedIso = `${todayLima}T00:01:00-05:00`;
+        const seedMs = new Date(seedIso).getTime();
         const key = randomUUID();
         this.transfersByKey.set(key, {
           operation_code: this.nextOperationCode(),
@@ -308,9 +310,9 @@ class KunturPayStore {
           qr_id: null,
           amount_cents: initialDaily,
           status: 'EXITOSA',
-          created_at_ms: this.nowMs() - 3 * 3600 * 1000,
-          lima_day: seedParts.day,
-          timestamp_utc5: seedParts.iso,
+          created_at_ms: seedMs,
+          lima_day: todayLima,
+          timestamp_utc5: seedIso,
           shareable_receipt: true,
         });
       }
