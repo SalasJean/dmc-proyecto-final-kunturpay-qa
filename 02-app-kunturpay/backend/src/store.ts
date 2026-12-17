@@ -75,6 +75,7 @@ class KunturPayStore {
   private fixedClockMs: number | null = null;
   private clockOffsetMs = 0;
   private userLocks = new Map<string, Promise<unknown>>();
+  private dailySeeds = new Map<string, { day: string; initialCents: number; cents: number }>();
 
   constructor() {
     this.reset();
@@ -151,6 +152,19 @@ class KunturPayStore {
   }
 
   getDailyConsumedCents(userId: string, day = this.limaParts().day): number {
+    const seed = this.dailySeeds.get(userId);
+    if (seed && seed.day !== day) {
+      if (day < seed.day) {
+        // QA clock moved backward: restore the synthetic initial daily amount.
+        seed.day = day;
+        seed.cents = seed.initialCents;
+      } else {
+        // A new Lima day started: synthetic accumulated usage resets.
+        seed.day = day;
+        seed.cents = 0;
+      }
+    }
+
     let total = 0;
     for (const tx of this.transfersByKey.values()) {
       if (
@@ -161,7 +175,7 @@ class KunturPayStore {
         total += tx.amount_cents;
       }
     }
-    return total;
+    return total + (seed?.day === day ? seed.cents : 0);
   }
 
   getHourlyPaymentCount(userId: string, now = this.nowMs()): number {
@@ -240,6 +254,7 @@ class KunturPayStore {
     this.notifications = [];
     this.otps.clear();
     this.opCounter = 48291000;
+    this.dailySeeds.clear();
     this.resetClock();
 
     const raw = JSON.parse(readFileSync(DATASET_PATH, 'utf8')) as {
@@ -293,25 +308,11 @@ class KunturPayStore {
       // Si el usuario tiene acumulado diario inicial (ej. usr_003 con S/ 1,500.00), sembrarlo en el dia Lima actual
       const initialDaily = penToCents(u.acumulado_diario_pen);
       if (initialDaily > 0) {
-        const seedParts = this.limaParts(this.nowMs() - 3 * 3600 * 1000);
-        const key = randomUUID();
-        this.transfersByKey.set(key, {
-          operation_code: this.nextOperationCode(),
-          idempotency_key: key,
-          payload_hash: sha256(`seed:${u.user_id}`),
-          user_id: u.user_id,
-          device_id: u.device_id_autorizado,
-          channel: 'P2P_CELULAR',
-          recipient_phone: '900000002',
-          recipient_display: 'Cesar M.',
-          destination_wallet: 'Plin',
-          qr_id: null,
-          amount_cents: initialDaily,
-          status: 'EXITOSA',
-          created_at_ms: this.nowMs() - 3 * 3600 * 1000,
-          lima_day: seedParts.day,
-          timestamp_utc5: seedParts.iso,
-          shareable_receipt: true,
+        const seedDay = this.limaParts().day;
+        this.dailySeeds.set(u.user_id, {
+          day: seedDay,
+          initialCents: initialDaily,
+          cents: initialDaily,
         });
       }
     }
