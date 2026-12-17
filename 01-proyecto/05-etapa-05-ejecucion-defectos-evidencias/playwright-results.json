@@ -1,0 +1,127 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\SALAS\\scoop\\apps\\nodejs24\\current\\node.exe",
+      "C:\\Users\\SALAS\\Pictures\\Proyecto Final DMC-SALAS\\02-app-kunturpay\\qa-playwright\\node_modules\\@playwright\\test\\cli.js",
+      "test"
+    ],
+    "configFile": "C:\\Users\\SALAS\\Pictures\\Proyecto Final DMC-SALAS\\02-app-kunturpay\\qa-playwright\\playwright.config.ts",
+    "rootDir": "C:/Users/SALAS/Pictures/Proyecto Final DMC-SALAS/02-app-kunturpay/qa-playwright/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {},
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/SALAS/Pictures/Proyecto Final DMC-SALAS/02-app-kunturpay/qa-playwright/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {},
+        "id": "",
+        "name": "",
+        "testDir": "C:/Users/SALAS/Pictures/Proyecto Final DMC-SALAS/02-app-kunturpay/qa-playwright/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\SALAS\\Pictures\\Proyecto Final DMC-SALAS\\02-app-kunturpay\\qa-playwright\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {},
+        "name": "",
+        "testDir": "C:\\Users\\SALAS\\Pictures\\Proyecto Final DMC-SALAS\\02-app-kunturpay\\qa-playwright\\tests",
+        "snapshotDir": "C:\\Users\\SALAS\\Pictures\\Proyecto Final DMC-SALAS\\02-app-kunturpay\\qa-playwright\\tests",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://127.0.0.1:4000",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 15_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
+          "viewport": {
+            "width": 390,
+            "height": 664
+          },
+          "deviceScaleFactor": 3,
+          "isMobile": true,
+          "hasTouch": true,
+          "defaultBrowserType": "webkit",
+          "screen": {
+            "width": 390,
+            "height": 844
+          },
+          "browserName": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "../../01-proyecto/05-etapa-05-ejecucion-defectos-evidencias/playwright-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": {
+      "command": "node ../backend/src/server.ts",
+      "url": "http://127.0.0.1:4000/health",
+      "reuseExistingServer": false,
+      "timeout": 15000,
+      "stdout": "pipe",
+      "stderr": "pipe",
+      "env": {
+        "API_PORT": "4000",
+        "SILENT_LOGS": "true"
+      }
+    }
+  },
+  "suites": [],
+  "errors": [
+    {
+      "message": "Error: Process from config.webServer exited early.",
+      "stack": "Error: Process from config.webServer exited early."
+    }
+  ],
+  "stats": {
+    "startTime": "2026-12-16T23:52:08.776Z",
+    "duration": 1036.464,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

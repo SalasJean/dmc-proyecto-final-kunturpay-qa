@@ -1,0 +1,20 @@
+{
+  "pair": [
+    200,
+    422
+  ],
+  "me": {
+    "user_id": "usr_001",
+    "masked_name": "Emisor S.",
+    "phone_normalized": "900000001",
+    "device_id": "DEV-IOS-001",
+    "available_balance_pen": "100.00",
+    "retained_balance_pen": "0.00",
+    "daily_consumed_pen": "900.00",
+    "daily_limit_pen": "2000.00",
+    "hourly_payments_count": 2,
+    "hourly_payments_limit": 40,
+    "biometry_available": true,
+    "server_time_utc5": "2026-12-16T18:59:55-05:00"
+  }
+}

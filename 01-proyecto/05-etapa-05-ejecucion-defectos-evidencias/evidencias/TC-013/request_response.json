@@ -1,0 +1,21 @@
+{
+  "rA": {
+    "status": 200,
+    "body": {
+      "access_token": "***",
+      "user_id": "usr_001",
+      "masked_name": "Emisor S.",
+      "device_id": "DEV-IOS-001",
+      "session_status": "SESION_ACTIVA",
+      "inactivity_timeout_seconds": 300
+    }
+  },
+  "rB": {
+    "status": 403,
+    "body": {
+      "error_code": "SESION_ACTIVA_OTRO_DISPOSITIVO",
+      "message": "Existe una sesion activa en otro dispositivo. Acceso rechazado en tiempo real.",
+      "correlation_id": "5e381ad6-f47e-4cb9-89f3-1699d0d9577b"
+    }
+  }
+}

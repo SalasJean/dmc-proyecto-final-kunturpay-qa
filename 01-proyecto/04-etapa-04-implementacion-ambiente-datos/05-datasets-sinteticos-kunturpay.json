@@ -1,0 +1,283 @@
+{
+  "metadata": {
+    "proyecto": "KunturPay P2P, QR Presencial y Acceso Seguro (Q3)",
+    "etapa": "Etapa 04 - Datasets Sinteticos Validados en TypeScript",
+    "zona_horaria": "America/Lima",
+    "politica_pii": "ZERO_REAL_PII (celulares 900000001..900000099, DNIs 70000001..71234568, dominios .test)",
+    "generado_en": "2026-12-16T00:00:00-05:00"
+  },
+  "usuarios_sinteticos": [
+    {
+      "user_id": "usr_001",
+      "dni": "70000001",
+      "celular": "900000001",
+      "nombre_completo": "Emisor Sintetico Uno",
+      "nombre_enmascarado": "Emisor S.",
+      "correo": "emisor.001@kunturpay.test",
+      "device_id_autorizado": "DEV-IOS-001",
+      "pin_qa": "482910",
+      "saldo_pen": "1000.00",
+      "acumulado_diario_pen": "0.00",
+      "biometria_disponible": true,
+      "estado": "ACTIVO"
+    },
+    {
+      "user_id": "usr_002",
+      "dni": "70000002",
+      "celular": "900000002",
+      "nombre_completo": "Cesar Mendoza Test",
+      "nombre_enmascarado": "Cesar M.",
+      "correo": "receptor.002@kunturpay.test",
+      "device_id_autorizado": "DEV-IOS-002",
+      "pin_qa": "591024",
+      "saldo_pen": "1200.00",
+      "acumulado_diario_pen": "0.00",
+      "biometria_disponible": true,
+      "billeteras_interoperables": [
+        "Plin",
+        "Yape"
+      ],
+      "estado": "ACTIVO"
+    },
+    {
+      "user_id": "usr_003",
+      "dni": "70000003",
+      "celular": "900000003",
+      "nombre_completo": "Limite Diario Test",
+      "nombre_enmascarado": "Limite D.",
+      "correo": "limite.003@kunturpay.test",
+      "device_id_autorizado": "DEV-AND-003",
+      "pin_qa": "734190",
+      "saldo_pen": "3000.00",
+      "acumulado_diario_pen": "1500.00",
+      "biometria_disponible": true,
+      "estado": "ACTIVO"
+    },
+    {
+      "user_id": "usr_004",
+      "dni": "70000004",
+      "celular": "900000004",
+      "nombre_completo": "Fallback Otp Test",
+      "nombre_enmascarado": "Fallback O.",
+      "correo": "otp.004@kunturpay.test",
+      "device_id_autorizado": "DEV-AND-004",
+      "pin_qa": "602841",
+      "saldo_pen": "1500.00",
+      "acumulado_diario_pen": "0.00",
+      "biometria_disponible": false,
+      "estado": "ACTIVO"
+    },
+    {
+      "user_id": "usr_005",
+      "dni": "70000005",
+      "celular": "900000005",
+      "nombre_completo": "Precision Decimal Test",
+      "nombre_enmascarado": "Precision D.",
+      "correo": "decimal.005@kunturpay.test",
+      "device_id_autorizado": "DEV-IOS-005",
+      "pin_qa": "193847",
+      "saldo_pen": "100.10",
+      "acumulado_diario_pen": "0.00",
+      "biometria_disponible": true,
+      "estado": "ACTIVO"
+    },
+    {
+      "user_id": "usr_006",
+      "dni": "70000006",
+      "celular": "900000006",
+      "nombre_completo": "Saldo Exacto Test",
+      "nombre_enmascarado": "Saldo E.",
+      "correo": "saldo.006@kunturpay.test",
+      "device_id_autorizado": "DEV-AND-006",
+      "pin_qa": "847291",
+      "saldo_pen": "120.50",
+      "acumulado_diario_pen": "0.00",
+      "biometria_disponible": true,
+      "estado": "ACTIVO"
+    },
+    {
+      "user_id": "usr_098",
+      "dni": "70000098",
+      "celular": "900000098",
+      "nombre_completo": "Destino Bloqueado Test",
+      "nombre_enmascarado": "Destino B.",
+      "correo": "bloqueado.098@kunturpay.test",
+      "device_id_autorizado": "DEV-BLK-098",
+      "pin_qa": "000000",
+      "saldo_pen": "0.00",
+      "acumulado_diario_pen": "0.00",
+      "biometria_disponible": false,
+      "estado": "BLOQUEADO"
+    }
+  ],
+  "celular_no_afiliado": "900000099",
+  "dispositivo_b_no_autorizado": "DEV-AND-002",
+  "registro_visitante_nuevo": {
+    "dni": "71234568",
+    "celular": "900000010",
+    "nombre_completo": "José Ñaupari O'Connor",
+    "pin": "482910",
+    "otp_simulado_react": "654321",
+    "device_id": "DEV-IOS-003"
+  },
+  "vectores_bva_3_puntos": {
+    "monto_minimo_pen": [
+      "0.99",
+      "1.00",
+      "1.01",
+      "0.00",
+      "-5.00"
+    ],
+    "umbral_2fa_pen": [
+      "299.99",
+      "300.00",
+      "300.01"
+    ],
+    "monto_maximo_pen": [
+      "499.99",
+      "500.00",
+      "500.01"
+    ],
+    "limite_diario_pen": [
+      "1999.99",
+      "2000.00",
+      "2000.01"
+    ],
+    "frecuencia_horaria": [
+      39,
+      40,
+      41
+    ],
+    "teclado_inactividad_seg": [
+      119,
+      120,
+      121
+    ],
+    "otp_expiracion_seg": [
+      59,
+      60,
+      61
+    ],
+    "bloqueo_temporal_seg": [
+      899,
+      900,
+      901
+    ],
+    "historial_dias": [
+      1,
+      30,
+      31
+    ]
+  },
+  "qr_emvco_fixtures": [
+    {
+      "qr_id": "QR-EST-001",
+      "tipo": "ESTATICO",
+      "comercio": "Bodega Sol",
+      "monto_pen": null,
+      "moneda_iso": "604",
+      "estado_inicial": "ACTIVO",
+      "crc_esperado_valido": true,
+      "payload_emvco": "00020101021126200016PE.CCE.KUNTURPAY5204541153036045802PE5910Bodega Sol6004LIMA6304E9E7",
+      "casos": [
+        "TC-017",
+        "TC-020",
+        "TC-021",
+        "TC-022"
+      ]
+    },
+    {
+      "qr_id": "QR-DYN-001",
+      "tipo": "DINAMICO",
+      "comercio": "Cafe Nandu",
+      "monto_pen": "85.50",
+      "moneda_iso": "604",
+      "estado_inicial": "ACTIVO",
+      "crc_esperado_valido": true,
+      "payload_emvco": "00020101021226200016PE.CCE.KUNTURPAY520454115303604540585.505802PE5910Cafe Nandu6004LIMA63048E7E",
+      "casos": [
+        "TC-018",
+        "TC-024",
+        "SMK-06"
+      ]
+    },
+    {
+      "qr_id": "QR-DYN-PAID",
+      "tipo": "DINAMICO",
+      "comercio": "Bodega Andina",
+      "monto_pen": "180.00",
+      "moneda_iso": "604",
+      "estado_inicial": "USADO",
+      "crc_esperado_valido": true,
+      "payload_emvco": "00020101021226200016PE.CCE.KUNTURPAY5204541153036045406180.005802PE5913Bodega Andina6004LIMA63049941",
+      "casos": [
+        "TC-049"
+      ]
+    },
+    {
+      "qr_id": "QR-DYN-EXP",
+      "tipo": "DINAMICO",
+      "comercio": "Bodega Andina",
+      "monto_pen": "45.00",
+      "moneda_iso": "604",
+      "estado_inicial": "VENCIDO",
+      "crc_esperado_valido": true,
+      "payload_emvco": "00020101021226200016PE.CCE.KUNTURPAY520454115303604540545.005802PE5913Bodega Andina6004LIMA63041DDA",
+      "casos": [
+        "TC-049"
+      ]
+    },
+    {
+      "qr_id": "QR-BAD-CRC",
+      "tipo": "NEGATIVO_OWASP",
+      "comercio": "Comercio CRC Alterado",
+      "monto_pen": "50.00",
+      "moneda_iso": "604",
+      "estado_inicial": "INVALIDO",
+      "crc_esperado_valido": false,
+      "payload_emvco": "00020101021226200016PE.CCE.KUNTURPAY520454115303604540550.005802PE5912Comercio CRC6004LIMA63045AA0",
+      "casos": [
+        "TC-023"
+      ]
+    },
+    {
+      "qr_id": "QR-PHISHING",
+      "tipo": "NEGATIVO_OWASP",
+      "comercio": "N/A",
+      "monto_pen": null,
+      "moneda_iso": "N/A",
+      "estado_inicial": "INVALIDO",
+      "crc_esperado_valido": false,
+      "payload_emvco": "https://phishing.test/steal-session",
+      "casos": [
+        "TC-024"
+      ]
+    },
+    {
+      "qr_id": "QR-XSS",
+      "tipo": "NEGATIVO_OWASP",
+      "comercio": "<script>alert(1)</script>",
+      "monto_pen": "20.00",
+      "moneda_iso": "604",
+      "estado_inicial": "INVALIDO",
+      "crc_esperado_valido": true,
+      "payload_emvco": "00020101021226200016PE.CCE.KUNTURPAY520454115303604540520.005802PE5925<script>alert(1)</script>6004LIMA63041EA7",
+      "casos": [
+        "TC-024"
+      ]
+    },
+    {
+      "qr_id": "QR-USD-840",
+      "tipo": "NEGATIVO_OWASP",
+      "comercio": "Comercio USD",
+      "monto_pen": "100.00",
+      "moneda_iso": "840",
+      "estado_inicial": "INVALIDO",
+      "crc_esperado_valido": true,
+      "payload_emvco": "00020101021226200016PE.CCE.KUNTURPAY5204541153038405406100.005802PE5912Comercio USD6004LIMA6304A2D0",
+      "casos": [
+        "HYP-14"
+      ]
+    }
+  ]
+}

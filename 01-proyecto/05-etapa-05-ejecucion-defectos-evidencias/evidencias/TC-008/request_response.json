@@ -1,0 +1,22 @@
+{
+  "status": 422,
+  "body": {
+    "error_code": "DESTINO_BLOQUEADO",
+    "message": "La cuenta destino esta bloqueada en CCE; saldo intacto.",
+    "correlation_id": "1ab5fac0-2039-428e-9dea-c103e2bd8c1d"
+  },
+  "me": {
+    "user_id": "usr_001",
+    "masked_name": "Emisor S.",
+    "phone_normalized": "900000001",
+    "device_id": "DEV-IOS-001",
+    "available_balance_pen": "1000.00",
+    "retained_balance_pen": "0.00",
+    "daily_consumed_pen": "0.00",
+    "daily_limit_pen": "2000.00",
+    "hourly_payments_count": 0,
+    "hourly_payments_limit": 40,
+    "biometry_available": true,
+    "server_time_utc5": "2026-12-16T18:59:52-05:00"
+  }
+}

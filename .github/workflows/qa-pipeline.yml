@@ -1,0 +1,98 @@
+name: KunturPay QA Pipeline (ISTQB STLC + Playwright TS)
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  qa-end-to-end-gate:
+    name: Quality Gate E2E (Contratos + Build + 57 Tests Playwright)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: 1. Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: 2. Configurar Node.js 24 LTS
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: 3. Gate de Arquitectura — Verificar 0 archivos Python
+        run: |
+          PY_COUNT=$(find . -name "*.py" -not -path "*/node_modules/*" | wc -l)
+          echo "Archivos Python encontrados: $PY_COUNT"
+          test "$PY_COUNT" -eq 0
+
+      - name: 4. Instalar dependencias (Backend, Frontend PWA y QA Playwright)
+        run: |
+          npm --prefix 02-app-kunturpay/backend ci
+          npm --prefix 02-app-kunturpay/frontend ci
+          npm --prefix 02-app-kunturpay/qa-playwright ci
+
+      - name: 5. Gate de Contratos OpenAPI y Datasets Sintéticos (Etapa 04)
+        run: node 01-proyecto/04-etapa-04-implementacion-ambiente-datos/06-seed-y-validador-contratos.ts
+
+      - name: 6. Typecheck y Build Fullstack (Backend + Frontend React PWA)
+        run: |
+          npm --prefix 02-app-kunturpay/backend run typecheck
+          npm --prefix 02-app-kunturpay/frontend run build
+          npm --prefix 02-app-kunturpay/qa-playwright run typecheck
+
+      - name: 7. Gate de Seguridad CC-02 — Verificar ausencia de input[type=file] en PWA
+        run: |
+          HITS=$(grep -rn 'type:"file"\|type="file"' 02-app-kunturpay/frontend/dist || true)
+          if [ -n "$HITS" ]; then
+            echo "ERROR CC-02: Se detectó input[type=file] en frontend/dist"
+            exit 1
+          fi
+          echo "CC-02 OK: 0 controles de subida de galería en el bundle PWA."
+
+      - name: 8. Instalar navegador Chromium para Playwright
+        run: npm --prefix 02-app-kunturpay/qa-playwright exec -- playwright install --with-deps chromium
+
+      - name: 9. Ejecutar Smoke Test API + Regresión Completa (53 TCs + 4 SBTM = 57 Pruebas)
+        run: |
+          export API_PORT=54321
+          export SILENT_LOGS=true
+          node 02-app-kunturpay/backend/src/server.ts &
+          SERVER_PID=$!
+          trap "kill $SERVER_PID 2>/dev/null || true" EXIT
+
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:54321/health > /dev/null; then
+              echo "Servidor KunturPay listo en http://127.0.0.1:54321"
+              break
+            fi
+            sleep 0.5
+          done
+
+          node 02-app-kunturpay/backend/smoke-test.ts
+          npm --prefix 02-app-kunturpay/qa-playwright test
+
+      - name: 10. Gate Zero-PII — Auditar ausencia de tokens sin enmascarar en evidencias
+        run: |
+          LEAKS=$(grep -rnE "Bearer [A-Za-z0-9._-]{10,}" 01-proyecto/05-etapa-05-ejecucion-defectos-evidencias/evidencias || true)
+          if [ -n "$LEAKS" ]; then
+            echo "ERROR Zero-PII: Se detectaron tokens sin enmascarar en evidencias"
+            exit 1
+          fi
+          echo "Zero-PII OK: 0 fugas de tokens en evidencias."
+
+      - name: 11. Publicar evidencias y resultados de ejecución como Artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kunturpay-qa-evidencias-ci
+          retention-days: 14
+          path: |
+            01-proyecto/05-etapa-05-ejecucion-defectos-evidencias/playwright-results.json
+            01-proyecto/05-etapa-05-ejecucion-defectos-evidencias/01-reporte-ejecucion-y-monitoreo.md
+            01-proyecto/05-etapa-05-ejecucion-defectos-evidencias/evidencias/

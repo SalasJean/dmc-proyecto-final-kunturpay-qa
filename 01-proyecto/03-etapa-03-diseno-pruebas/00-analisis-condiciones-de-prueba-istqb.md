@@ -1,0 +1,36 @@
+# Análisis de Pruebas: Catálogo de Condiciones de Prueba (*Test Analysis* — ISTQB §1.4)
+- **Proyecto:** KunturPay — Módulo "Pago Inmediato Interoperable P2P y QR" + Acceso Seguro (Q3)
+- **Etapa STLC:** Etapa 03 — Análisis de Pruebas (*¿QUÉ probar?*) previo al Diseño Detallado (*¿CÓMO probar?*)
+- **Base de Pruebas:** `03-baseline-requisitos-dor.md` (`HU-00A..HU-03C`, `RF-01..RF-08`, `RNF-01..RNF-05`, `CC-01..CC-05`) y `01-plan-pruebas-y-matriz-rbt.md` (`R-01..R-10`)
+- **Fecha:** 2026-12-16
+
+---
+
+## Catálogo Atómico de Condiciones de Prueba (`COND-01` a `COND-22`)
+
+| ID Condición | Origen (`HU` / `RF` / `CC`) | Descripción de la Condición a Verificar (*¿Qué probar?*) | Riesgo RBT | Técnica(s) ISTQB Asignada(s) | Casos y Charters Derivados |
+| :---: | :--- | :--- | :---: | :--- | :--- |
+| **COND-01** | `HU-00A`, `RF-07`, `CC-05` | Registro oficial con DNI (8 dígitos), celular validado por OTP simulado en PWA React (`60s`), nombre completo manual (Unicode, sin RENIEC), clave `6` dígitos y vinculación `device_id`. | `R-06` (`P2`) | EP + BVA 2-pt | `TC-037`, `TC-038`, `TC-040`, `HYP-10` |
+| **COND-02** | `HU-00A`, `RF-07`, `SUPUESTO-02` | Unicidad de cuenta (1 cuenta por DNI y 1 por celular, `HTTP 409`) y sanitización contra XSS en nombre manual. | `R-06` (`P2`) | EP | `TC-038`, `TC-039` |
+| **COND-03** | `HU-00B`, `RF-08`, `CC-05` | Aleatorización de dígitos `0–9` del teclado numérico en cada carga de login y reorganización automática exacta tras `120s` (`2 min`) de inactividad. | `R-02` (`P1`) | EP + BVA 3-pt | `TC-009`, `TC-010`, `TC-011`, `HYP-07`, `HYP-09` |
+| **COND-04** | `HU-00B`, `RF-08` | Control de sesión única estricta por `device_id` validado en tiempo real en servidor: rechazo `HTTP 403` a Dispositivo B, concurrencia de login y anti-spoofing de `device_id`. | `R-02` (`P1`) | Tabla de Decisión + Concurrencia + EP | `TC-012`, `TC-013`, `TC-016`, `HYP-06` |
+| **COND-05** | `HU-00B`, `RF-04`, `RF-08` | Bloqueo temporal de `15 minutos` exactamente en el `3er` intento fallido (login y 2FA) y restablecimiento automático exacto al minuto `15:00` (`14:59` vs `15:00`). | `R-02`, `R-03` (`P1`) | BVA 3-pt + Transición de Estados | `TC-014`, `TC-015`, `TC-022`, `HYP-08` |
+| **COND-06** | `HU-01`, `RF-01` | Normalización automática de celular (`+51`, espacios, guiones → `9XXXXXXXX`), enmascaramiento PII (`César M.`) y selección de billetera destino interoperable. | `R-04` (`P1`) | EP + Pairwise | `TC-025`, `TC-026`, `HYP-13` |
+| **COND-07** | `HU-01`, `RF-01`, `ALT-01` | Manejo de número celular no afiliado (`HTTP 404`) y protección contra inyección SQL en búsqueda / IDOR en consultas ajenas. | `R-04` (`P1`), `R-09` (`P3`) | EP (Seguridad OWASP) | `TC-045`, `TC-050` |
+| **COND-08** | `HU-01`, `HU-02`, `RF-03` | Fronteras monetarias por operación (`S/ 1.00 <= monto <= S/ 500.00`, `<= 2` decimales) y precisión aritmética acumulada sin error de punto flotante (`3 × 33.33`). | `R-04` (`P1`) | BVA 3-pt + EP | `TC-027`, `TC-028`, `TC-051`, `EG-07` |
+| **COND-09** | `HU-01`, `RF-03` | Validación pre-Core de saldo disponible exacto (`saldo = monto` vs. déficit de `S/ 0.01`) evitando saldos negativos. | `R-04` (`P1`) | BVA 3-pt | `TC-029` |
+| **COND-10** | `HU-01`, `HU-02`, `RF-04`, `CC-01` | Umbral 2FA exacto (`< S/ 300.00` sesión activa vs. `>= S/ 300.00` biometría o fallback directo OTP `6` dígitos `60s`), expiración OTP (`59s/60s/61s`) y anti-bypass server-side. | `R-03`, `R-04` (`P1`) | BVA 3-pt + Tabla de Decisión | `TC-020`, `TC-021`, `TC-030`, `TC-031`, `HYP-15` |
+| **COND-11** | `HU-02`, `RF-02`, `CC-02` | Pago QR estrictamente presencial por cámara en vivo: ausencia total de galería/carga de archivos y recuperación sin crash ante permiso de cámara denegado. | `R-03` (`P1`), `R-09` (`P3`) | EP + Exploratorio SBTM | `TC-017`, `TC-019`, `TC-046` |
+| **COND-12** | `HU-02`, `RF-02` | QR Estático (monto editable) vs. QR Dinámico (monto `readonly` en UI y re-validado server-side), vigencia TTL y prohibición de reuso tras pago (`USADO` / `VENCIDO`). | `R-03` (`P1`) | Tabla de Decisión + Transición de Estados | `TC-017`, `TC-018`, `TC-024`, `TC-049`, `HYP-11` |
+| **COND-13** | `HU-02`, `RF-02`, `EC-09`, `EC-12` | Integridad EMVCo: validación checksum `CRC`, rechazo sin redirección de URL phishing y neutralización de XSS en nombre de comercio. | `R-03` (`P1`) | EP (Seguridad OWASP) | `TC-023`, `TC-024`, `HYP-14` |
+| **COND-14** | `HU-03A`, `RF-03` | Tope acumulado diario inclusivo (`<= S/ 2,000.00`) combinando P2P + QR y corte exacto a medianoche `America/Lima (UTC-5)` resistente a reloj móvil alterado. | `R-05` (`P1`) | BVA 3-pt | `TC-032`, `TC-034`, `HYP-16` |
+| **COND-15** | `HU-03A`, `RF-03` | Reserva temporal de cupo diario durante `PENDIENTE_VERIFICACION` y liberación inmediata al pasar a `REVERSADA`, más bloqueo atómico ante concurrencia de 2 pagos paralelos. | `R-05` (`P1`) | Transición de Estados + Concurrencia | `TC-033`, `TC-036` |
+| **COND-16** | `HU-03A`, `RNF-03` | Control de frecuencia operativa máxima de `40 pagos por hora` por usuario bloqueando el intento `#41` con `HTTP 429`. | `R-05` (`P1`) | BVA 3-pt | `TC-035`, `HYP-17` |
+| **COND-17** | `HU-03B`, `RF-05`, `EC-04` | Idempotencia con `idempotency_key` UUID v4 ligado a `device_id`: botón `disabled`, *triple-tap* en `< 300ms`, recuperación tras cierre forzado PWA y rechazo si cambia el monto con mismo UUID. | `R-01` (`P1`) | Concurrencia + E2E + EP | `TC-001`, `TC-002`, `TC-006`, `TC-048`, `HYP-01`, `HYP-02` |
+| **COND-18** | `HU-03B`, `RF-05`, `RNF-02` | Tolerancia a latencia intermedia (`3.01s–5.00s` sin abortar en `3s`), *timeout* CCE `> 5s` → `PENDIENTE_VERIFICACION` (`HTTP 202`), reconciliación exitosa `<= 15 min` y reversa automática exacta a los `15:00 min`. | `R-01` (`P1`), `R-07` (`P2`) | BVA 3-pt + Transición de Estados + Pairwise | `TC-003`, `TC-004`, `TC-005`, `TC-052`, `HYP-03` |
+| **COND-19** | `HU-03B`, `RF-05` | Integridad de máquina de estados: rechazo `HTTP 409` de transiciones prohibidas (`EXITOSA → REVERSADA`, `REVERSADA → EXITOSA`), atomicidad en rechazo destino (`FALLIDA`) y bloqueo *offline* sin cola local. | `R-01` (`P1`), `R-07` (`P2`) | Transición de Estados (`Switch-0`) | `TC-007`, `TC-008`, `TC-053`, `HYP-04`, `HYP-05` |
+| **COND-20** | `RNF-01`, `RNF-04` | Cumplimiento de `P95 <= 3.0s`, éxito `>= 99.5%` y `0%` duplicidad bajo carga controlada, y compatibilidad funcional de la PWA React en Safari iOS 15+ y Chrome Android (`SUPUESTO-01`). | `R-07` (`P2`) | NFR (Rendimiento + Compatibilidad) | `TC-041`, `TC-042`, `HYP-18`, `HYP-20` |
+| **COND-21** | `HU-03C`, `RF-06`, `ALT-06` | Constancia única con código `8` dígitos y hora `UTC-5`, historial de últimos `30 días` (excluyendo día `31`) con los `4` estados, y resiliencia ante caída de proveedor Push/Email (`5xx`). | `R-08` (`P3`) | BVA 2-pt + E2E | `TC-043`, `TC-044` |
+| **COND-22** | `HU-03C`, `RF-06`, `CC-03` | Compartir comprobante por WhatsApp y correo en cualquier estado (`EXITOSA`, `PENDIENTE_VERIFICACION`, `REVERSADA`, `FALLIDA`) mostrando visible e inalterable el estado real. | `R-10` (`P4`) | Smoke Test + SBTM | `TC-047`, `HYP-19` |
+
+> **Verificación de Cobertura:** **`22/22` condiciones de prueba** trazadas al `100%` sobre `TC-001`–`TC-053` y `CH-01`–`CH-04` (`0` condiciones huérfanas).

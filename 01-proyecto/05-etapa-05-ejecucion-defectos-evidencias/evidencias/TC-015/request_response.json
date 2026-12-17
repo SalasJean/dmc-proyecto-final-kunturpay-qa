@@ -1,0 +1,22 @@
+{
+  "at1459": {
+    "status": 429,
+    "body": {
+      "error_code": "BLOQUEO_TEMPORAL_15M",
+      "message": "Cuenta bloqueada temporalmente. Intente en 1 segundos.",
+      "correlation_id": "94496262-dee8-458e-9ebf-eb2681345c85",
+      "retry_after_seconds": 1
+    }
+  },
+  "at1500": {
+    "status": 200,
+    "body": {
+      "access_token": "***",
+      "user_id": "usr_001",
+      "masked_name": "Emisor S.",
+      "device_id": "DEV-IOS-001",
+      "session_status": "SESION_ACTIVA",
+      "inactivity_timeout_seconds": 300
+    }
+  }
+}

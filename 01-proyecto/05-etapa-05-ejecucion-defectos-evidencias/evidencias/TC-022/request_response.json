@@ -1,0 +1,11 @@
+{
+  "f1": 401,
+  "f2": 401,
+  "f3": 429,
+  "smallBody": {
+    "error_code": "OPERACIONES_BLOQUEADAS_15M",
+    "message": "Operaciones bloqueadas temporalmente por 15 minutos (900s restantes).",
+    "correlation_id": "6acdc3be-ae42-42bb-863f-91c6bc59ca94",
+    "retry_after_seconds": 900
+  }
+}

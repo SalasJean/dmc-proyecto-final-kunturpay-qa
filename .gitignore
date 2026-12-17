@@ -1,0 +1,27 @@
+# Dependencias Node.js
+node_modules/
+**/node_modules/
+
+# Artefactos de compilación (generados en build / CI)
+02-app-kunturpay/frontend/dist/
+**/dist/
+**/*.tsbuildinfo
+
+# Reportes y temporales de ejecución local de Playwright
+02-app-kunturpay/qa-playwright/test-results/
+02-app-kunturpay/qa-playwright/playwright-report/
+02-app-kunturpay/qa-playwright/blob-report/
+
+# Variables de entorno locales con secretos (sí se conserva la plantilla 04-env-qa-template.env)
+.env
+.env.local
+.env.*.local
+
+# Logs y archivos temporales del sistema operativo / IDE
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

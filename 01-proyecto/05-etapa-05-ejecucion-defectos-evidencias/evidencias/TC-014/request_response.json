@@ -1,0 +1,36 @@
+{
+  "f1": {
+    "status": 401,
+    "body": {
+      "error_code": "CREDENCIAL_INVALIDA",
+      "message": "Clave de 6 digitos incorrecta.",
+      "correlation_id": "c3efb589-bbcc-4fe0-9f0b-91ff19037663"
+    }
+  },
+  "f2": {
+    "status": 401,
+    "body": {
+      "error_code": "CREDENCIAL_INVALIDA",
+      "message": "Clave de 6 digitos incorrecta.",
+      "correlation_id": "665d5490-1b6a-432e-b4d4-c3d96cdc266a"
+    }
+  },
+  "f3": {
+    "status": 429,
+    "body": {
+      "error_code": "BLOQUEO_TEMPORAL_15M",
+      "message": "Cuenta bloqueada temporalmente por 15 minutos tras 3 intentos fallidos.",
+      "correlation_id": "6f150e3e-6403-4cd3-973d-1c44138dd191",
+      "retry_after_seconds": 900
+    }
+  },
+  "validAfterLock": {
+    "status": 429,
+    "body": {
+      "error_code": "BLOQUEO_TEMPORAL_15M",
+      "message": "Cuenta bloqueada temporalmente. Intente en 900 segundos.",
+      "correlation_id": "ccab94c8-4b6a-4de4-9899-207445814390",
+      "retry_after_seconds": 900
+    }
+  }
+}

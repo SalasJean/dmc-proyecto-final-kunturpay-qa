@@ -1,0 +1,22 @@
+{
+  "rExact2000": 200,
+  "rExceed": {
+    "error_code": "LIMITE_DIARIO_EXCEDIDO",
+    "message": "Se supera el limite diario de S/ 2,000.00 (UTC-5).",
+    "correlation_id": "fb2d6071-3aff-4ff8-b955-0593f489f062"
+  },
+  "me": {
+    "user_id": "usr_003",
+    "masked_name": "Limite D.",
+    "phone_normalized": "900000003",
+    "device_id": "DEV-AND-003",
+    "available_balance_pen": "2500.00",
+    "retained_balance_pen": "0.00",
+    "daily_consumed_pen": "2000.00",
+    "daily_limit_pen": "2000.00",
+    "hourly_payments_count": 1,
+    "hourly_payments_limit": 40,
+    "biometry_available": true,
+    "server_time_utc5": "2026-12-16T18:59:54-05:00"
+  }
+}

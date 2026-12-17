@@ -1,0 +1,9 @@
+{
+  "spoofStatus": 403,
+  "spoofBody": {
+    "error_code": "ACCESO_NO_AUTORIZADO",
+    "message": "El device_id no coincide con la sesion activa.",
+    "correlation_id": "4d95c12a-0ec6-4faa-9f94-899dda2d67bc"
+  },
+  "expiredStatus": 401
+}

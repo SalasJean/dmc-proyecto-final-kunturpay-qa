@@ -1,0 +1,28 @@
+{
+  "recBody": {
+    "operation_code": "48291002",
+    "idempotency_key": "31735235-e764-4277-ac58-52c2fcc66365",
+    "status": "EXITOSA",
+    "amount_pen": "200.00",
+    "currency": "PEN",
+    "channel": "P2P_CELULAR",
+    "recipient_display": "Cesar M.",
+    "destination_wallet": "Plin",
+    "timestamp_utc5": "2026-12-16T18:59:52-05:00",
+    "shareable_receipt": true
+  },
+  "me": {
+    "user_id": "usr_001",
+    "masked_name": "Emisor S.",
+    "phone_normalized": "900000001",
+    "device_id": "DEV-IOS-001",
+    "available_balance_pen": "800.00",
+    "retained_balance_pen": "0.00",
+    "daily_consumed_pen": "200.00",
+    "daily_limit_pen": "2000.00",
+    "hourly_payments_count": 1,
+    "hourly_payments_limit": 40,
+    "biometry_available": true,
+    "server_time_utc5": "2026-12-16T19:03:52-05:00"
+  }
+}

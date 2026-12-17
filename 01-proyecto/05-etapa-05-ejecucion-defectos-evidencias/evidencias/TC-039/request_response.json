@@ -1,0 +1,12 @@
+{
+  "dupDni": {
+    "error_code": "CUENTA_YA_REGISTRADA",
+    "message": "El DNI o celular ya se encuentra registrado.",
+    "correlation_id": "bd671824-77ae-4595-8197-2fca7dac9ce7"
+  },
+  "dupPhone": {
+    "error_code": "CUENTA_YA_REGISTRADA",
+    "message": "El DNI o celular ya se encuentra registrado.",
+    "correlation_id": "f88de550-3435-4bd4-ab82-cc349ab7269b"
+  }
+}

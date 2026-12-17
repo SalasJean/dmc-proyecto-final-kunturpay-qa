@@ -1,0 +1,15 @@
+{
+  "elapsedMs": 3317,
+  "body": {
+    "operation_code": "48291002",
+    "idempotency_key": "177f138d-ec88-42e4-b33a-a291d5948dbc",
+    "status": "EXITOSA",
+    "amount_pen": "150.00",
+    "currency": "PEN",
+    "channel": "P2P_CELULAR",
+    "recipient_display": "Cesar M.",
+    "destination_wallet": "Plin",
+    "timestamp_utc5": "2026-12-16T18:59:56-05:00",
+    "shareable_receipt": true
+  }
+}

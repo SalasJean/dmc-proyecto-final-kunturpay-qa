@@ -1,0 +1,19 @@
+{
+  "name": "kunturpay-qa-playwright",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "test:api": "playwright test tests/01-* tests/02-* tests/03-* tests/04-*",
+    "test:e2e": "playwright test tests/05-* tests/06-*",
+    "generate:ppt": "node helpers/generate-executive-ppt.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0",
+    "@types/node": "^22.15.0",
+    "pptxgenjs": "^4.0.1",
+    "typescript": "^5.8.3"
+  }
+}

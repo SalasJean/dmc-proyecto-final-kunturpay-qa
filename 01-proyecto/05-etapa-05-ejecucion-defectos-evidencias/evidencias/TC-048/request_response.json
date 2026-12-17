@@ -1,0 +1,23 @@
+{
+  "r1Status": 200,
+  "r2Status": 409,
+  "b2": {
+    "error_code": "IDEMPOTENCY_PAYLOAD_MISMATCH",
+    "message": "Reutilizacion de Idempotency-Key con monto o payload distinto rechazada.",
+    "correlation_id": "cda0cf08-325d-4ef0-ba3e-3b16b01c9357"
+  },
+  "me": {
+    "user_id": "usr_001",
+    "masked_name": "Emisor S.",
+    "phone_normalized": "900000001",
+    "device_id": "DEV-IOS-001",
+    "available_balance_pen": "850.00",
+    "retained_balance_pen": "0.00",
+    "daily_consumed_pen": "150.00",
+    "daily_limit_pen": "2000.00",
+    "hourly_payments_count": 1,
+    "hourly_payments_limit": 40,
+    "biometry_available": true,
+    "server_time_utc5": "2026-12-16T18:59:53-05:00"
+  }
+}

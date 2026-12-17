@@ -1,0 +1,8 @@
+{
+  "status": 400,
+  "body": {
+    "error_code": "QR_CRC_INVALIDO",
+    "message": "Checksum CRC-16 EMVCo invalido o corrupto.",
+    "correlation_id": "851fb809-3679-4141-9df0-50f8a286881b"
+  }
+}

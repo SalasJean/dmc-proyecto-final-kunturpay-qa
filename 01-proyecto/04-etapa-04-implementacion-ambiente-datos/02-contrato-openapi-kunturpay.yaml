@@ -1,0 +1,483 @@
+openapi: 3.0.3
+info:
+  title: KunturPay API — Pago Inmediato Interoperable P2P, QR Presencial y Acceso Seguro
+  version: 2.0.0-contract
+  description: |
+    Contrato Contract-First (SDLC + STLC) alineado 100% al Baseline DoR (7 HUs / 8 RFs / 53 TCs).
+    Reglas congeladas:
+    - PWA React (iOS 15+ y Android); registro manual sin RENIEC + OTP simulado React (RF-07).
+    - Login con teclado aleatorio (reorganizacion cada 2 min), sesion unica estricta por device_id (HTTP 403) y bloqueo 15 min tras 3 fallos (RF-08).
+    - Moneda PEN (604), max 2 decimales, rango S/ 1.00..500.00, tope diario inclusivo <= S/ 2,000.00 (America/Lima UTC-5), <= 40 pagos/hora (RF-03).
+    - 2FA obligatorio >= S/ 300.00 (CC-01): biometria o fallback directo OTP 6 digitos (60s); 3 fallos bloquean 15 min (RF-04).
+    - QR estrictamente presencial por camara en vivo (CC-02, sin galeria), CRC-16 EMVCo, dinamico readonly (RF-02).
+    - Timeout CCE > 5s -> HTTP 202 (PENDIENTE_VERIFICACION), reconciliacion max 15 min -> EXITOSA o REVERSADA (RF-05).
+    - Historial ultimos 30 dias con 4 estados y comprobante compartible en cualquier estado (RF-06, CC-03).
+servers:
+  - url: http://localhost:4000
+    description: Entorno Local QA / Prototipo Fullstack TypeScript + CCE-Stub
+  - url: https://api-staging.kunturpay.test
+    description: Entorno Staging QA con Dobles de Prueba
+
+security:
+  - BearerAuth: []
+
+paths:
+  /health:
+    get:
+      summary: Healthcheck del servicio y verificacion de zona horaria America/Lima (SMK-01)
+      operationId: getHealth
+      security: []
+      responses:
+        '200':
+          description: Servicio operativo con reloj en America/Lima
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status, timezone, server_time_iso]
+                properties:
+                  status: { type: string, enum: [OK] }
+                  timezone: { type: string, example: America/Lima }
+                  server_time_iso: { type: string, format: date-time }
+
+  /v1/auth/register:
+    post:
+      summary: Registro oficial con DNI, celular, nombre manual, clave 6 digitos, OTP simulado y device_id (HU-00A / RF-07)
+      operationId: registerUser
+      security: []
+      parameters:
+        - $ref: '#/components/parameters/CorrelationIdHeader'
+        - $ref: '#/components/parameters/DeviceIdHeader'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+      responses:
+        '201':
+          description: Cuenta creada y vinculada exclusivamente al device_id enviado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RegisterResponse'
+        '400':
+          description: DNI/celular/nombre/clave/OTP invalido o payload XSS rechazado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: OTP expirado (> 60s) o incorrecto
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: DNI o celular ya registrado en cuenta activa (SUPUESTO-02)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /v1/auth/login:
+    post:
+      summary: Login en tiempo real validando clave 6 digitos + device_id con sesion unica estricta (HU-00B / RF-08)
+      operationId: loginUser
+      security: []
+      parameters:
+        - $ref: '#/components/parameters/CorrelationIdHeader'
+        - $ref: '#/components/parameters/DeviceIdHeader'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: Sesion unica iniciada para el device_id autorizado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoginResponse'
+        '401':
+          description: Clave invalida (intento 1 o 2)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Sesion activa en otro dispositivo (SESION_ACTIVA_OTRO_DISPOSITIVO) o device_id no autorizado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '429':
+          description: Bloqueo temporal de 15 minutos tras 3 intentos fallidos (BLOQUEO_TEMPORAL_15M)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /v1/auth/logout:
+    post:
+      summary: Cierra la sesion activa del device_id actual liberando el bloqueo de sesion unica (HU-00B / RF-08)
+      operationId: logoutUser
+      parameters:
+        - $ref: '#/components/parameters/CorrelationIdHeader'
+        - $ref: '#/components/parameters/DeviceIdHeader'
+      responses:
+        '200':
+          description: Sesion cerrada correctamente
+
+  /v1/directories/resolve:
+    post:
+      summary: Normaliza celular (+51/espacios -> 9XXXXXXXX) y consulta directorio interoperable (HU-01 / RF-01)
+      operationId: resolveRecipientDirectory
+      parameters:
+        - $ref: '#/components/parameters/CorrelationIdHeader'
+        - $ref: '#/components/parameters/DeviceIdHeader'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [phone_input]
+              properties:
+                phone_input:
+                  type: string
+                  example: '+51 900 000 002'
+      responses:
+        '200':
+          description: Titular encontrado con nombre enmascarado PII y billeteras disponibles
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DirectoryResolveResponse'
+        '400':
+          description: Formato de celular invalido o payload SQLi rechazado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Celular no afiliado a ninguna billetera interoperable (DESTINATARIO_NO_AFILIADO)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /v1/qr/resolve:
+    post:
+      summary: Valida QR EMVCo presencial capturado solo por camara en vivo (HU-02 / RF-02 [CC-02])
+      operationId: resolveQrEmvco
+      parameters:
+        - $ref: '#/components/parameters/CorrelationIdHeader'
+        - $ref: '#/components/parameters/DeviceIdHeader'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [qr_payload, capture_source]
+              properties:
+                qr_payload:
+                  type: string
+                  maxLength: 1024
+                capture_source:
+                  type: string
+                  enum: [CAMERA_LIVE]
+                  description: CC-02 prohibe cualquier origen distinto a camara en vivo (sin galeria)
+      responses:
+        '200':
+          description: QR EMVCo valido (estatico editable o dinamico readonly)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QrResolveResponse'
+        '400':
+          description: CRC-16 invalido, moneda != 604, URL phishing o payload XSS
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '422':
+          description: QR dinamico expirado (QR_EXPIRADO), ya pagado (QR_YA_PAGADO) o comercio bloqueado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /v1/transfers:
+    post:
+      summary: Ejecuta transferencia P2P o pago QR presencial con idempotencia, 2FA >= 300 y limites (RF-03..RF-05)
+      operationId: createTransfer
+      parameters:
+        - $ref: '#/components/parameters/CorrelationIdHeader'
+        - $ref: '#/components/parameters/DeviceIdHeader'
+        - $ref: '#/components/parameters/IdempotencyKeyHeader'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateTransferRequest'
+      responses:
+        '200':
+          description: Operacion liquidada EXITOSA (<= 5000 ms, incluyendo ventana intermedia 3001-5000 ms)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransferResponse'
+        '202':
+          description: Timeout CCE > 5000 ms; pasa a PENDIENTE_VERIFICACION (reconciliacion max 15 min)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransferResponse'
+        '400':
+          description: Monto fuera de S/ 1.00..500.00, > 2 decimales o monto de QR dinamico alterado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Sesion expirada o OTP expirado (> 60s)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: 2FA faltante para >= S/ 300.00, tampering, IDOR o device_id invalido
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: Reintento idempotente en curso, transicion prohibida o payload distinto para mismo UUID
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '422':
+          description: Saldo insuficiente, limite diario > S/ 2,000.00 (UTC-5) o cuenta destino bloqueada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '429':
+          description: Limite de 40 pagos/hora excedido o bloqueo temporal de 15 min por 3 fallos 2FA
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /v1/transfers/{idempotency_key}:
+    get:
+      summary: Consulta autoritativa de estado en servidor tras cierre inesperado de PWA (HU-03B / RF-05)
+      operationId: getTransferByIdempotencyKey
+      parameters:
+        - $ref: '#/components/parameters/CorrelationIdHeader'
+        - $ref: '#/components/parameters/DeviceIdHeader'
+        - name: idempotency_key
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Estado real de la transaccion en servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransferResponse'
+        '403':
+          description: Bloqueo anti-IDOR (pertenece a otro usuario)
+        '404':
+          description: Clave no encontrada
+
+  /v1/movements/history:
+    get:
+      summary: Historial de los ultimos 30 dias mostrando los 4 estados y constancia compartible (HU-03C / RF-06 [CC-03])
+      operationId: getMovementHistory
+      parameters:
+        - $ref: '#/components/parameters/CorrelationIdHeader'
+        - $ref: '#/components/parameters/DeviceIdHeader'
+      responses:
+        '200':
+          description: Listado descendente de los ultimos 30 dias en zona America/Lima (UTC-5)
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [window_days, timezone, movements]
+                properties:
+                  window_days: { type: integer, example: 30 }
+                  timezone: { type: string, example: America/Lima }
+                  movements:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/TransferResponse'
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  parameters:
+    CorrelationIdHeader:
+      name: X-Correlation-ID
+      in: header
+      required: true
+      schema:
+        type: string
+        format: uuid
+    DeviceIdHeader:
+      name: X-Device-Id
+      in: header
+      required: true
+      schema:
+        type: string
+        example: DEV-IOS-001
+    IdempotencyKeyHeader:
+      name: Idempotency-Key
+      in: header
+      required: true
+      schema:
+        type: string
+        format: uuid
+
+  schemas:
+    RegisterRequest:
+      type: object
+      required: [dni, phone_input, full_name, pin, otp_code]
+      properties:
+        dni: { type: string, pattern: '^\d{8}$', example: '71234568' }
+        phone_input: { type: string, example: '900000010' }
+        full_name: { type: string, minLength: 3, maxLength: 100, example: "José Ñaupari O'Connor" }
+        pin: { type: string, pattern: '^\d{6}$', example: '482910' }
+        otp_code: { type: string, pattern: '^\d{6}$', example: '654321' }
+
+    RegisterResponse:
+      type: object
+      required: [user_id, dni, phone_normalized, device_id, status]
+      properties:
+        user_id: { type: string }
+        dni: { type: string }
+        phone_normalized: { type: string, pattern: '^9\d{8}$' }
+        device_id: { type: string }
+        status: { type: string, enum: [ACTIVO] }
+
+    LoginRequest:
+      type: object
+      required: [dni, pin]
+      properties:
+        dni: { type: string, pattern: '^\d{8}$', example: '70000001' }
+        pin: { type: string, pattern: '^\d{6}$', example: '482910' }
+
+    LoginResponse:
+      type: object
+      required: [access_token, device_id, session_status, inactivity_timeout_seconds]
+      properties:
+        access_token: { type: string }
+        device_id: { type: string }
+        session_status: { type: string, enum: [SESION_ACTIVA] }
+        inactivity_timeout_seconds: { type: integer, example: 300 }
+
+    DirectoryResolveResponse:
+      type: object
+      required: [phone_normalized, masked_name, wallets]
+      properties:
+        phone_normalized: { type: string, pattern: '^9\d{8}$', example: '900000002' }
+        masked_name: { type: string, example: 'César M.' }
+        wallets:
+          type: array
+          items: { type: string, enum: [KunturPay, Yape, Plin, CajaMunicipal] }
+
+    QrResolveResponse:
+      type: object
+      required: [qr_id, qr_type, merchant_name, currency, amount_readonly, status]
+      properties:
+        qr_id: { type: string }
+        qr_type: { type: string, enum: [ESTATICO, DINAMICO] }
+        merchant_name: { type: string }
+        currency: { type: string, enum: [PEN] }
+        amount_pen: { type: string, nullable: true, example: '85.50' }
+        amount_readonly: { type: boolean }
+        status: { type: string, enum: [ACTIVO, RESERVADO] }
+
+    CreateTransferRequest:
+      type: object
+      required: [channel, amount_pen]
+      properties:
+        channel: { type: string, enum: [P2P_CELULAR, QR_PRESENCIAL] }
+        recipient_phone: { type: string, nullable: true, example: '900000002' }
+        destination_wallet: { type: string, nullable: true, example: 'Plin' }
+        qr_id: { type: string, nullable: true }
+        amount_pen: { type: string, pattern: '^\d+\.\d{2}$', example: '120.00' }
+        auth_2fa_method: { type: string, nullable: true, enum: [BIOMETRIA, OTP] }
+        auth_2fa_token: { type: string, nullable: true }
+
+    TransferResponse:
+      type: object
+      required: [operation_code, idempotency_key, status, amount_pen, currency, timestamp_utc5, shareable_receipt]
+      properties:
+        operation_code: { type: string, pattern: '^\d{8}$', example: '48291034' }
+        idempotency_key: { type: string, format: uuid }
+        status:
+          type: string
+          enum: [INICIADA, EXITOSA, PENDIENTE_VERIFICACION, REVERSADA, FALLIDA]
+        amount_pen: { type: string, example: '120.00' }
+        currency: { type: string, enum: [PEN] }
+        recipient_display: { type: string, example: 'César M.' }
+        destination_wallet: { type: string, example: 'Plin' }
+        timestamp_utc5: { type: string, format: date-time }
+        shareable_receipt:
+          type: boolean
+          description: CC-03 permite compartir comprobante por WhatsApp o correo en cualquier estado mostrando el estado real
+
+    ErrorResponse:
+      type: object
+      required: [error_code, message, correlation_id]
+      properties:
+        error_code:
+          type: string
+          enum:
+            - DNI_FORMATO_INVALIDO
+            - NOMBRE_CARACTER_INVALIDO
+            - CLAVE_LONGITUD_INVALIDA
+            - CUENTA_YA_REGISTRADA
+            - CREDENCIAL_INVALIDA
+            - SESION_ACTIVA_OTRO_DISPOSITIVO
+            - BLOQUEO_TEMPORAL_15M
+            - OPERACIONES_BLOQUEADAS_15M
+            - CELULAR_FORMATO_INVALIDO
+            - DESTINATARIO_NO_AFILIADO
+            - MONTO_MENOR_MINIMO
+            - MONTO_EXCEDE_MAXIMO_OPERACION
+            - DECIMALES_INVALIDOS
+            - SALDO_INSUFICIENTE
+            - LIMITE_DIARIO_EXCEDIDO
+            - LIMITE_FRECUENCIA_HORARIA
+            - 2FA_REQUERIDO
+            - OTP_INVALIDO
+            - OTP_EXPIRADO
+            - QR_CRC_INVALIDO
+            - QR_NO_EMVCO_SIN_REDIRECCION
+            - QR_MONTO_ALTERADO
+            - QR_YA_PAGADO
+            - QR_EXPIRADO
+            - COMERCIO_BLOQUEADO
+            - IDEMPOTENCY_PAYLOAD_MISMATCH
+            - TRANSICION_ESTADO_INVALIDA
+            - ACCESO_NO_AUTORIZADO
+            - DESTINO_BLOQUEADO
+        message: { type: string }
+        correlation_id: { type: string, format: uuid }
+        retry_after_seconds: { type: integer, nullable: true }

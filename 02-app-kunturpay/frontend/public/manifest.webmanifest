@@ -1,0 +1,16 @@
+{
+  "name": "KunturPay — Pagos Inmediatos P2P y QR",
+  "short_name": "KunturPay",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f0a1e",
+  "theme_color": "#4c1d95",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
