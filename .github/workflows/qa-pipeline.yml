@@ -60,21 +60,25 @@ jobs:
 
       - name: 9. Ejecutar Smoke Test API + Regresión Completa (53 TCs + 4 SBTM = 57 Pruebas)
         run: |
+          node 02-app-kunturpay/backend/src/smoke-test.ts
+
           export API_PORT=54321
           export SILENT_LOGS=true
           node 02-app-kunturpay/backend/src/server.ts &
           SERVER_PID=$!
           trap "kill $SERVER_PID 2>/dev/null || true" EXIT
 
+          READY=0
           for i in $(seq 1 30); do
             if curl -fsS http://127.0.0.1:54321/health > /dev/null; then
               echo "Servidor KunturPay listo en http://127.0.0.1:54321"
+              READY=1
               break
             fi
             sleep 0.5
           done
+          test "$READY" -eq 1
 
-          node 02-app-kunturpay/backend/smoke-test.ts
           npm --prefix 02-app-kunturpay/qa-playwright test
 
       - name: 10. Gate Zero-PII — Auditar ausencia de tokens sin enmascarar en evidencias
