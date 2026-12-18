@@ -1,54 +1,54 @@
 {
   "body": {
     "operation_code": "48291002",
-    "idempotency_key": "acd55e80-770d-48bd-b4b4-5ada491fe50a",
+    "idempotency_key": "cbefe69f-f98d-47b9-b22d-7e444e39c335",
     "status": "EXITOSA",
     "amount_pen": "45.00",
     "currency": "PEN",
     "channel": "P2P_CELULAR",
     "recipient_display": "Cesar M.",
     "destination_wallet": "Plin",
-    "timestamp_utc5": "2026-12-16T18:59:55-05:00",
+    "timestamp_utc5": "2026-12-17T19:07:42-05:00",
     "shareable_receipt": true
   },
   "spy": {
     "count": 4,
     "events": [
       {
-        "id": "575f23ab-9772-4b35-a470-642910994238",
+        "id": "68ff12b6-7da8-4d43-ab7a-566c0809cfdc",
         "operation_code": "48291002",
         "channel": "PUSH",
         "recipient_role": "EMISOR",
         "status": "QUEUED_RETRY",
         "masked_target": "Emisor S.",
-        "timestamp_utc5": "2026-12-16T18:59:55-05:00"
+        "timestamp_utc5": "2026-12-17T19:07:42-05:00"
       },
       {
-        "id": "79dc5e34-8e49-4b60-ba56-461f667872b7",
+        "id": "8caefc6d-e627-4c0b-85d3-f45ffc248f98",
         "operation_code": "48291002",
         "channel": "EMAIL",
         "recipient_role": "EMISOR",
         "status": "QUEUED_RETRY",
         "masked_target": "Emisor S.",
-        "timestamp_utc5": "2026-12-16T18:59:55-05:00"
+        "timestamp_utc5": "2026-12-17T19:07:42-05:00"
       },
       {
-        "id": "170684ac-1e16-4c76-be09-9c9cdabf7a80",
+        "id": "1c4cdbec-172d-4a75-bb4f-966d699e646c",
         "operation_code": "48291002",
         "channel": "PUSH",
         "recipient_role": "RECEPTOR",
         "status": "QUEUED_RETRY",
         "masked_target": "Cesar M.",
-        "timestamp_utc5": "2026-12-16T18:59:55-05:00"
+        "timestamp_utc5": "2026-12-17T19:07:42-05:00"
       },
       {
-        "id": "108dda30-eb06-4920-b172-b61ee3c6685a",
+        "id": "d8c05f74-0f80-4651-8989-b1ce82bc5272",
         "operation_code": "48291002",
         "channel": "EMAIL",
         "recipient_role": "RECEPTOR",
         "status": "QUEUED_RETRY",
         "masked_target": "Cesar M.",
-        "timestamp_utc5": "2026-12-16T18:59:55-05:00"
+        "timestamp_utc5": "2026-12-17T19:07:42-05:00"
       }
     ]
   }

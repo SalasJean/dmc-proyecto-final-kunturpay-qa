@@ -2,6 +2,6 @@
 - **Prioridad RBT:** P1
 - **Titulo:** Ejecutar pago atomico exitoso con idempotency_key UUID v4 en <= 3.0s
 - **Estado:** PASSED
-- **Timestamp:** 2026-12-16T23:59:52.485Z
+- **Timestamp:** 2026-12-18T00:07:39.731Z
 - **Resultado Esperado:** HTTP 200 OK; EXITOSA; <= 3.0s; saldo S/ 900.00
-- **Resultado Obtenido:** HTTP 200; EXITOSA; 13ms; saldo S/ 900.00
+- **Resultado Obtenido:** HTTP 200; EXITOSA; 12ms; saldo S/ 900.00

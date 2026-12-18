@@ -1,26 +1,26 @@
 {
   "b1459": {
     "operation_code": "48291002",
-    "idempotency_key": "d60f6a89-4c3e-45a8-9850-19d765bbaf15",
+    "idempotency_key": "38d0888b-5108-4101-a5cb-6222d3bfb50a",
     "status": "PENDIENTE_VERIFICACION",
     "amount_pen": "200.00",
     "currency": "PEN",
     "channel": "P2P_CELULAR",
     "recipient_display": "Cesar M.",
     "destination_wallet": "Plin",
-    "timestamp_utc5": "2026-12-16T18:59:52-05:00",
+    "timestamp_utc5": "2026-12-17T19:07:40-05:00",
     "shareable_receipt": true
   },
   "b1500": {
     "operation_code": "48291002",
-    "idempotency_key": "d60f6a89-4c3e-45a8-9850-19d765bbaf15",
+    "idempotency_key": "38d0888b-5108-4101-a5cb-6222d3bfb50a",
     "status": "REVERSADA",
     "amount_pen": "200.00",
     "currency": "PEN",
     "channel": "P2P_CELULAR",
     "recipient_display": "Cesar M.",
     "destination_wallet": "Plin",
-    "timestamp_utc5": "2026-12-16T18:59:52-05:00",
+    "timestamp_utc5": "2026-12-17T19:07:40-05:00",
     "shareable_receipt": true
   },
   "me": {
@@ -35,6 +35,6 @@
     "hourly_payments_count": 0,
     "hourly_payments_limit": 40,
     "biometry_available": true,
-    "server_time_utc5": "2026-12-16T19:14:52-05:00"
+    "server_time_utc5": "2026-12-17T19:22:40-05:00"
   }
 }

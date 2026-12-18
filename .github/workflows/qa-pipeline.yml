@@ -90,13 +90,15 @@ jobs:
           fi
           echo "Zero-PII OK: 0 fugas de tokens en evidencias."
 
-      - name: 11. Publicar evidencias y resultados de ejecución como Artifact
+      - name: 11. Publicar Reporte HTML de Playwright y Evidencias como Artifacts
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: kunturpay-qa-evidencias-ci
+          name: kunturpay-qa-reporte-html-y-evidencias
           retention-days: 14
           path: |
+            02-app-kunturpay/qa-playwright/playwright-report/
             01-proyecto/05-etapa-05-ejecucion-defectos-evidencias/playwright-results.json
             01-proyecto/05-etapa-05-ejecucion-defectos-evidencias/01-reporte-ejecucion-y-monitoreo.md
+            01-proyecto/05-etapa-05-ejecucion-defectos-evidencias/reportes-y-trazabilidad/
             01-proyecto/05-etapa-05-ejecucion-defectos-evidencias/evidencias/

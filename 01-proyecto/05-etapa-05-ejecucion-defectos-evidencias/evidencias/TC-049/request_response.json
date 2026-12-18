@@ -2,11 +2,11 @@
   "bPaid": {
     "error_code": "QR_YA_PAGADO",
     "message": "Este codigo QR dinamico ya fue pagado.",
-    "correlation_id": "10b41b44-9bea-484e-bf50-d675318b7bd4"
+    "correlation_id": "e09ce64a-c9c8-49b0-90eb-abf5ae601232"
   },
   "bExp": {
     "error_code": "QR_EXPIRADO",
     "message": "Este codigo QR dinamico ha expirado.",
-    "correlation_id": "9b8c88cd-05e2-430d-8949-b50c21ee4c3c"
+    "correlation_id": "c351b0ab-437b-423a-86c2-9915e5b09094"
   }
 }

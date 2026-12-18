@@ -15,7 +15,7 @@
     "body": {
       "error_code": "SESION_ACTIVA_OTRO_DISPOSITIVO",
       "message": "Existe una sesion activa en otro dispositivo. Acceso rechazado en tiempo real.",
-      "correlation_id": "e0be5e02-4582-4100-84a1-7dbfaae79fd2"
+      "correlation_id": "9bbff6e2-6268-463f-9abd-83c275b87266"
     }
   },
   "checkAStatus": 200

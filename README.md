@@ -23,7 +23,13 @@
 | **Prevención Temprana (*Shift-Left*)** | **`95.2%`** (`40` hallazgos cerrados en Etapa 01 vs. `2` en Etapa 05) |
 | **Defectos Detectados / Cerrados / Abiertos** | **`2` detectados (Ronda 1) → `2` cerrados (Ronda 2) → `0` abiertos** |
 | **Integridad Financiera y Privacidad** | **`0%` cobros duplicados** · **`P95 = 6 ms`** · **`0` fugas PII/tokens** |
-| **Tiempo Total de Regresión Automatizada** | **`47.6 segundos`** (`57/57` pruebas API + E2E móvil) |
+| **Tiempo Total de Regresión Automatizada** | **`41.1 segundos`** (`57/57` pruebas API + E2E móvil) |
+
+### Vista Previa Real — Reporte HTML Oficial de Playwright (`57/57 PASSED`)
+
+![Reporte HTML Playwright 57/57 Passed](./01-proyecto/05-etapa-05-ejecucion-defectos-evidencias/reportes-y-trazabilidad/imagenes-reportes/01-playwright-report-resumen-57-pass.png)
+
+> 📄 **Matriz de Trazabilidad Bidireccional 1:1 (57 filas) + Galería completa de reportes:** [`01-proyecto/05-etapa-05-ejecucion-defectos-evidencias/reportes-y-trazabilidad/matriz-trazabilidad-rtm-e2e.md`](./01-proyecto/05-etapa-05-ejecucion-defectos-evidencias/reportes-y-trazabilidad/matriz-trazabilidad-rtm-e2e.md)
 
 ---
 
@@ -86,8 +92,14 @@ npm --prefix 02-app-kunturpay/frontend run build
 # Instalar Chromium (solo la primera vez)
 npm --prefix 02-app-kunturpay/qa-playwright exec -- playwright install chromium
 
-# Correr las 57 pruebas automatizadas (53 Formales + 4 SBTM)
+# Correr las 57 pruebas automatizadas (53 Formales + 4 SBTM) y generar Reporte HTML
 npm --prefix 02-app-kunturpay/qa-playwright test
+
+# Abrir el Reporte HTML interactivo de Playwright en el navegador
+npm --prefix 02-app-kunturpay/qa-playwright run report
+
+# Regenerar capturas PNG del reporte HTML y la Matriz de Trazabilidad 1:1 (57 filas)
+npm --prefix 02-app-kunturpay/qa-playwright run generate:rtm
 
 # Regenerar la presentación ejecutiva .pptx en TypeScript
 npm --prefix 02-app-kunturpay/qa-playwright run generate:ppt

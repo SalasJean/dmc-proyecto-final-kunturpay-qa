@@ -16,14 +16,18 @@
     "grep": {},
     "grepInvert": null,
     "maxFailures": 0,
-    "metadata": {},
+    "metadata": {
+      "actualWorkers": 1
+    },
     "preserveOutput": "always",
     "projects": [
       {
         "outputDir": "C:/Users/SALAS/Pictures/Proyecto Final DMC-SALAS/02-app-kunturpay/qa-playwright/test-results",
         "repeatEach": 1,
         "retries": 0,
-        "metadata": {},
+        "metadata": {
+          "actualWorkers": 1
+        },
         "id": "",
         "name": "",
         "testDir": "C:/Users/SALAS/Pictures/Proyecto Final DMC-SALAS/02-app-kunturpay/qa-playwright/tests",
@@ -41,7 +45,9 @@
         "outputDir": "C:\\Users\\SALAS\\Pictures\\Proyecto Final DMC-SALAS\\02-app-kunturpay\\qa-playwright\\test-results",
         "repeatEach": 1,
         "retries": 0,
-        "metadata": {},
+        "metadata": {
+          "actualWorkers": 1
+        },
         "name": "",
         "testDir": "C:\\Users\\SALAS\\Pictures\\Proyecto Final DMC-SALAS\\02-app-kunturpay\\qa-playwright\\tests",
         "snapshotDir": "C:\\Users\\SALAS\\Pictures\\Proyecto Final DMC-SALAS\\02-app-kunturpay\\qa-playwright\\tests",
@@ -49,7 +55,7 @@
         "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
         "timeout": 30000,
         "use": {
-          "baseURL": "http://127.0.0.1:4000",
+          "baseURL": "http://127.0.0.1:54321",
           "trace": "retain-on-failure",
           "screenshot": "only-on-failure",
           "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 15_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
@@ -65,7 +71,10 @@
             "width": 390,
             "height": 844
           },
-          "browserName": "chromium"
+          "browserName": "chromium",
+          "launchOptions": {
+            "executablePath": "C:\\Users\\SALAS\\AppData\\Local\\ms-playwright\\chromium-1255\\chrome-win64\\chrome.exe"
+          }
         },
         "dependencies": [],
         "ignoreSnapshots": false,
@@ -78,6 +87,13 @@
       [
         "list",
         null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "playwright-report",
+          "open": "never"
+        }
       ],
       [
         "json",
@@ -98,28 +114,2064 @@
     "workers": 1,
     "webServer": {
       "command": "node ../backend/src/server.ts",
-      "url": "http://127.0.0.1:4000/health",
-      "reuseExistingServer": false,
+      "url": "http://127.0.0.1:54321/health",
+      "reuseExistingServer": true,
       "timeout": 15000,
       "stdout": "pipe",
       "stderr": "pipe",
       "env": {
-        "API_PORT": "4000",
+        "API_PORT": "54321",
         "SILENT_LOGS": "true"
       }
     }
   },
-  "suites": [],
-  "errors": [
+  "suites": [
     {
-      "message": "Error: Process from config.webServer exited early.",
-      "stack": "Error: Process from config.webServer exited early."
+      "title": "01-api-p1-idempotencia-estados.spec.ts",
+      "file": "01-api-p1-idempotencia-estados.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Suite 01 — R-01 (P1): Idempotencia, Maquina de Estados, Timeout CCE y Compensacion",
+          "file": "01-api-p1-idempotencia-estados.spec.ts",
+          "line": 6,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-001 — Pago atomico exitoso con idempotency_key UUID v4 en <= 3.0s",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 103,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:07:39.621Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f369f8e6c548613ba8e7-8323b3d4486bd23f550f",
+              "file": "01-api-p1-idempotencia-estados.spec.ts",
+              "line": 11,
+              "column": 3
+            },
+            {
+              "title": "TC-002 — Triple-tap concurrente en < 300ms con mismo idempotency_key (0% cobro doble)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 85,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:07:39.748Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f369f8e6c548613ba8e7-5ce0f31f3f360fed02a1",
+              "file": "01-api-p1-idempotencia-estados.spec.ts",
+              "line": 38,
+              "column": 3
+            },
+            {
+              "title": "TC-003 — Timeout CCE > 5s transiciona a PENDIENTE_VERIFICACION (HTTP 202) reteniendo saldo",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 60,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:07:39.839Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f369f8e6c548613ba8e7-33aa3eda44991d5e37fc",
+              "file": "01-api-p1-idempotencia-estados.spec.ts",
+              "line": 64,
+              "column": 3
+            },
+            {
+              "title": "TC-004 — Reconciliacion exitosa desde PENDIENTE_VERIFICACION dentro de 15 min",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 78,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:07:39.904Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f369f8e6c548613ba8e7-972d3111fb959a663dd3",
+              "file": "01-api-p1-idempotencia-estados.spec.ts",
+              "line": 92,
+              "column": 3
+            },
+            {
+              "title": "TC-005 — BVA 3-pt reversa automatica en frontera exacta de 15 minutos (14:59 vs 15:00)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 100,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:07:39.987Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f369f8e6c548613ba8e7-ab6252d0443e8683db89",
+              "file": "01-api-p1-idempotencia-estados.spec.ts",
+              "line": 123,
+              "column": 3
+            },
+            {
+              "title": "TC-007 — Rechazar transiciones de estado prohibidas sobre operaciones finalizadas",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 79,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:07:40.092Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f369f8e6c548613ba8e7-2971d710831f4338d4a1",
+              "file": "01-api-p1-idempotencia-estados.spec.ts",
+              "line": 160,
+              "column": 3
+            },
+            {
+              "title": "TC-008 — Atomicidad ante rechazo CCE por cuenta destino bloqueada (ALT-02)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 48,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:07:40.176Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f369f8e6c548613ba8e7-bf9c8860249a9185158a",
+              "file": "01-api-p1-idempotencia-estados.spec.ts",
+              "line": 198,
+              "column": 3
+            },
+            {
+              "title": "TC-048 — Rechazar reuso de idempotency_key con payload o monto alterado",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 64,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:07:40.230Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f369f8e6c548613ba8e7-e8331cb48a8330c3ad3b",
+              "file": "01-api-p1-idempotencia-estados.spec.ts",
+              "line": 224,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "02-api-p1-acceso-seguro.spec.ts",
+      "file": "02-api-p1-acceso-seguro.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Suite 02 — R-02 (P1): Acceso Seguro, Sesion Unica device_id y Bloqueo 15 min",
+          "file": "02-api-p1-acceso-seguro.spec.ts",
+          "line": 5,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-012 — Rechazar en tiempo real login desde Dispositivo B mientras Dispositivo A este activo",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 46,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:07:40.329Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1aae266dfd71708b5f6f-4857b379098b7c6ef9e1",
+              "file": "02-api-p1-acceso-seguro.spec.ts",
+              "line": 10,
+              "column": 3
+            },
+            {
+              "title": "TC-013 — Impedir acceso dual ante login concurrente en < 100ms desde 2 dispositivos",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 45,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:07:40.380Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1aae266dfd71708b5f6f-b515fd964d82504fc618",
+              "file": "02-api-p1-acceso-seguro.spec.ts",
+              "line": 32,
+              "column": 3
+            },
+            {
+              "title": "TC-014 — Aplicar bloqueo temporal 15 min exactamente en el 3er intento fallido",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 53,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:07:40.429Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1aae266dfd71708b5f6f-3da51df5d4dcbc285594",
+              "file": "02-api-p1-acceso-seguro.spec.ts",
+              "line": 52,
+              "column": 3
+            },
+            {
+              "title": "TC-015 — BVA 3-pt restablecimiento automatico de bloqueo en 14:59 vs 15:00 min",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 77,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:07:40.486Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1aae266dfd71708b5f6f-50cb3604243db85819aa",
+              "file": "02-api-p1-acceso-seguro.spec.ts",
+              "line": 74,
+              "column": 3
+            },
+            {
+              "title": "TC-016 — Rechazar spoofing de device_id y expirar sesion tras 5 min de inactividad (SUPUESTO-03)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 60,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:07:40.566Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1aae266dfd71708b5f6f-ec072cecd1000a65d6d7",
+              "file": "02-api-p1-acceso-seguro.spec.ts",
+              "line": 98,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "03-api-p1-p2p-qr-limites.spec.ts",
+      "file": "03-api-p1-p2p-qr-limites.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Suite 03 — R-03, R-04, R-05 (P1): P2P, QR EMVCo, 2FA >= 300, Limite Diario UTC-5 y 40 pagos/h",
+          "file": "03-api-p1-p2p-qr-limites.spec.ts",
+          "line": 6,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-021 — Fallback directo OTP (sin biometria) y BVA 3-pt expiracion OTP (59s/60s/61s)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 94,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:07:40.649Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "48d2e9d6c2a4392d3197-9c825a479e7b8d200c8e",
+              "file": "03-api-p1-p2p-qr-limites.spec.ts",
+              "line": 11,
+              "column": 3
+            },
+            {
+              "title": "TC-022 — Bloqueo temporal 15 min de todas las operaciones tras 3 fallos de biometria/OTP",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 64,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:07:40.746Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "48d2e9d6c2a4392d3197-2ac3a768d93d1313002c",
+              "file": "03-api-p1-p2p-qr-limites.spec.ts",
+              "line": 78,
+              "column": 3
+            },
+            {
+              "title": "TC-023 — Rechazar codigo QR EMVCo con checksum CRC-16 alterado en 1 byte",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 64,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:07:40.813Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "48d2e9d6c2a4392d3197-c0d8ae569bb24c85863d",
+              "file": "03-api-p1-p2p-qr-limites.spec.ts",
+              "line": 119,
+              "column": 3
+            },
+            {
+              "title": "TC-026 — Normalizacion de celular (+51/espacios/guiones) y rechazo de formatos invalidos",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 72,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:07:40.882Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "48d2e9d6c2a4392d3197-e3183dcf53190d7bdcf0",
+              "file": "03-api-p1-p2p-qr-limites.spec.ts",
+              "line": 141,
+              "column": 3
+            },
+            {
+              "title": "TC-027 — BVA 3-pt monto minimo (-5.00, 0.00, 0.99, 1.00, 1.01)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 73,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:07:40.958Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "48d2e9d6c2a4392d3197-8c36d0af996cd8c69c92",
+              "file": "03-api-p1-p2p-qr-limites.spec.ts",
+              "line": 165,
+              "column": 3
+            },
+            {
+              "title": "TC-028 — BVA 3-pt monto maximo (499.99, 500.00, 500.01) y rechazo > 2 decimales",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 79,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:07:41.035Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "48d2e9d6c2a4392d3197-a6ee4c779d711b01ae32",
+              "file": "03-api-p1-p2p-qr-limites.spec.ts",
+              "line": 193,
+              "column": 3
+            },
+            {
+              "title": "TC-029 — Validacion saldo exacto igual al monto vs deficit de 1 centavo",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 61,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:07:41.118Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "48d2e9d6c2a4392d3197-bb1be8e6026d46e4cf64",
+              "file": "03-api-p1-p2p-qr-limites.spec.ts",
+              "line": 228,
+              "column": 3
+            },
+            {
+              "title": "TC-030 — BVA 3-pt umbral 2FA >= S/ 300.00 en transferencia P2P (299.99 vs 300.00 vs 300.01)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 85,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:07:41.182Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "48d2e9d6c2a4392d3197-4a325dc673c5eab29713",
+              "file": "03-api-p1-p2p-qr-limites.spec.ts",
+              "line": 257,
+              "column": 3
+            },
+            {
+              "title": "TC-031 — Bloquear bypass de 2FA por tampering de monto e IDOR de cuenta origen",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 66,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:07:41.273Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "48d2e9d6c2a4392d3197-ad4c6f2d4de7b3f5766b",
+              "file": "03-api-p1-p2p-qr-limites.spec.ts",
+              "line": 308,
+              "column": 3
+            },
+            {
+              "title": "TC-032 — BVA 3-pt acumulado diario inclusivo S/ 2,000.00 combinando P2P + QR",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 75,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:07:41.345Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "48d2e9d6c2a4392d3197-66a03155fccfe5be727b",
+              "file": "03-api-p1-p2p-qr-limites.spec.ts",
+              "line": 340,
+              "column": 3
+            },
+            {
+              "title": "TC-033 — Reserva de cupo diario en PENDIENTE_VERIFICACION y liberacion inmediata tras REVERSADA",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 82,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:07:41.425Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "48d2e9d6c2a4392d3197-7a550cbdc8dd9eb3b9a3",
+              "file": "03-api-p1-p2p-qr-limites.spec.ts",
+              "line": 377,
+              "column": 3
+            },
+            {
+              "title": "TC-034 — Reinicio de limite diario exactamente a medianoche America/Lima UTC-5",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 127,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:07:41.512Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "48d2e9d6c2a4392d3197-b13f11f6fa8f016b3e7c",
+              "file": "03-api-p1-p2p-qr-limites.spec.ts",
+              "line": 422,
+              "column": 3
+            },
+            {
+              "title": "TC-035 — BVA 3-pt tope operativo de 40 pagos por hora bloqueando el pago #41",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 285,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:07:41.645Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "48d2e9d6c2a4392d3197-0e0e21eb2756cfd2eb91",
+              "file": "03-api-p1-p2p-qr-limites.spec.ts",
+              "line": 469,
+              "column": 3
+            },
+            {
+              "title": "TC-036 — Concurrencia de 2 peticiones simultaneas agotando saldo sin sobregiro",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 47,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:07:41.933Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "48d2e9d6c2a4392d3197-12deb7a1bd12e7b33dba",
+              "file": "03-api-p1-p2p-qr-limites.spec.ts",
+              "line": 494,
+              "column": 3
+            },
+            {
+              "title": "TC-049 — Bloquear reuso de QR dinamico ya pagado (USADO) y expirado (VENCIDO)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 41,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:07:41.984Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "48d2e9d6c2a4392d3197-4ec99372df6d4ede9b9a",
+              "file": "03-api-p1-p2p-qr-limites.spec.ts",
+              "line": 540,
+              "column": 3
+            },
+            {
+              "title": "TC-050 — Proteccion SQLi en buscador celular e IDOR en consulta de transferencias/historial ajeno",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 73,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:07:42.028Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "48d2e9d6c2a4392d3197-0da552993958641afb45",
+              "file": "03-api-p1-p2p-qr-limites.spec.ts",
+              "line": 571,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "04-api-p2-p3-registro-nfr.spec.ts",
+      "file": "04-api-p2-p3-registro-nfr.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Suite 04 — R-06, R-07, R-08 (P2/P3): Registro API, NFR P95, Decimales, Latencia y Notificaciones",
+          "file": "04-api-p2-p3-registro-nfr.spec.ts",
+          "line": 6,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-038 — BVA 2-pt de formatos de registro (DNI 7/9 dig, clave 5/7 dig y XSS nombre)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 46,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:07:42.129Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8fdb09fb30b5935e4e3f-8aeadbbc05e6c76a65b5",
+              "file": "04-api-p2-p3-registro-nfr.spec.ts",
+              "line": 11,
+              "column": 3
+            },
+            {
+              "title": "TC-039 — Impedir registro duplicado por DNI o celular existente (SUPUESTO-02 HTTP 409)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 30,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:07:42.178Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8fdb09fb30b5935e4e3f-d1a91f9a2a566363f609",
+              "file": "04-api-p2-p3-registro-nfr.spec.ts",
+              "line": 35,
+              "column": 3
+            },
+            {
+              "title": "TC-041 — Rendimiento controlado NFR: P95 <= 3.0s, exito >= 99.5% y 0% duplicidad",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 255,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:07:42.210Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8fdb09fb30b5935e4e3f-82b07cb1ba8ed5ebd4b5",
+              "file": "04-api-p2-p3-registro-nfr.spec.ts",
+              "line": 58,
+              "column": 3
+            },
+            {
+              "title": "TC-044 — Preservar pago EXITOSO aunque falle proveedor externo Push/Email (HTTP 503)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 39,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:07:42.468Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8fdb09fb30b5935e4e3f-4968d90f6ee0fbe4aedd",
+              "file": "04-api-p2-p3-registro-nfr.spec.ts",
+              "line": 103,
+              "column": 3
+            },
+            {
+              "title": "TC-051 — Exactitud decimal acumulada anti error de punto flotante (3 x S/ 33.33 sobre S/ 100.10 = S/ 0.11)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 47,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:07:42.510Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8fdb09fb30b5935e4e3f-078a2b067dcee8248973",
+              "file": "04-api-p2-p3-registro-nfr.spec.ts",
+              "line": 129,
+              "column": 3
+            },
+            {
+              "title": "TC-052 — Tolerar latencia intermedia CCE (3001..5000ms) sin falso corte en 3.0s",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3328,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:07:42.560Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8fdb09fb30b5935e4e3f-760ec8645763945cd298",
+              "file": "04-api-p2-p3-registro-nfr.spec.ts",
+              "line": 153,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "05-e2e-pwa-mobile-pom.spec.ts",
+      "file": "05-e2e-pwa-mobile-pom.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Suite 05 — E2E PWA Movil (POM) sobre React + Node 24 (18 casos UI)",
+          "file": "05-e2e-pwa-mobile-pom.spec.ts",
+          "line": 11,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-006 — Recuperacion de estado tras cierre forzado y reapertura de PWA usando idempotency_key persistido",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3600,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:07:45.920Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9572e7a6e538866ce542-f1ff61e570d809bb9c51",
+              "file": "05-e2e-pwa-mobile-pom.spec.ts",
+              "line": 16,
+              "column": 3
+            },
+            {
+              "title": "TC-009 — Login exitoso en UI con clave de 6 digitos usando teclado numerico aleatorio",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1373,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:07:49.958Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9572e7a6e538866ce542-126737aa1b06ba4692a0",
+              "file": "05-e2e-pwa-mobile-pom.spec.ts",
+              "line": 53,
+              "column": 3
+            },
+            {
+              "title": "TC-010 — Verificar aleatorizacion de digitos 0-9 en cada carga de pantalla de login",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 998,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:07:51.338Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9572e7a6e538866ce542-6fd9d0957017ce85589c",
+              "file": "05-e2e-pwa-mobile-pom.spec.ts",
+              "line": 71,
+              "column": 3
+            },
+            {
+              "title": "TC-011 — BVA 3-pt reorganizacion automatica del teclado exactamente a los 120s (2 min) de inactividad",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 777,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:07:52.343Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9572e7a6e538866ce542-7d85208aa650ab4ab6e7",
+              "file": "05-e2e-pwa-mobile-pom.spec.ts",
+              "line": 94,
+              "column": 3
+            },
+            {
+              "title": "TC-017 — Pago presencial por QR Estatico escaneado en vivo (< S/ 300.00 sin 2FA)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2299,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:07:53.126Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9572e7a6e538866ce542-93ffa0ab9f58dd4aa192",
+              "file": "05-e2e-pwa-mobile-pom.spec.ts",
+              "line": 122,
+              "column": 3
+            },
+            {
+              "title": "TC-018 — Bloquear edicion de monto (readonly) al escanear QR Dinamico EMVCo (S/ 85.50)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1477,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:07:55.430Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9572e7a6e538866ce542-7c0d69d0ec5ce80ea496",
+              "file": "05-e2e-pwa-mobile-pom.spec.ts",
+              "line": 146,
+              "column": 3
+            },
+            {
+              "title": "TC-019 — Verificar prohibicion total de carga de QR desde galeria (CC-02)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1213,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:07:56.913Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9572e7a6e538866ce542-db8530f56b3f7c93df2e",
+              "file": "05-e2e-pwa-mobile-pom.spec.ts",
+              "line": 172,
+              "column": 3
+            },
+            {
+              "title": "TC-020 — BVA umbral 2FA >= S/ 300.00 en UI QR (299.99 sin modal vs 300.00 exige modal 2FA)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2744,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:07:58.132Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9572e7a6e538866ce542-ae23d2c81d2ee8004f2b",
+              "file": "05-e2e-pwa-mobile-pom.spec.ts",
+              "line": 202,
+              "column": 3
+            },
+            {
+              "title": "TC-024 — Bloquear QR con URL phishing, XSS en comercio y tampering de monto dinamico",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1480,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:08:00.881Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9572e7a6e538866ce542-0dd3f40610b4277150a8",
+              "file": "05-e2e-pwa-mobile-pom.spec.ts",
+              "line": 233,
+              "column": 3
+            },
+            {
+              "title": "TC-025 — Transferencia P2P en UI mostrando nombre enmascarado y seleccionando billetera destino",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2848,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:08:02.368Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9572e7a6e538866ce542-0d016afdc10509fa19a7",
+              "file": "05-e2e-pwa-mobile-pom.spec.ts",
+              "line": 276,
+              "column": 3
+            },
+            {
+              "title": "TC-037 — Registro oficial en PWA React con OTP simulado, nombre Unicode y vinculacion device_id",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1081,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:08:05.220Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9572e7a6e538866ce542-71d0cbb03f73ac9b97f3",
+              "file": "05-e2e-pwa-mobile-pom.spec.ts",
+              "line": 301,
+              "column": 3
+            },
+            {
+              "title": "TC-040 — Rechazar registro cuando OTP simulado en PWA es incorrecto o expira (> 60s)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1432,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:08:06.308Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9572e7a6e538866ce542-6042d2791feb7802b78d",
+              "file": "05-e2e-pwa-mobile-pom.spec.ts",
+              "line": 331,
+              "column": 3
+            },
+            {
+              "title": "TC-042 — Compatibilidad PWA React en viewports moviles iOS 15+ y Android sin errores consola",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1429,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:08:07.748Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9572e7a6e538866ce542-01690c8c989bf4519a94",
+              "file": "05-e2e-pwa-mobile-pom.spec.ts",
+              "line": 360,
+              "column": 3
+            },
+            {
+              "title": "TC-043 — Constancia 8 digitos e historial exacto de 30 dias (incluye dia 30, excluye dia 31) con 4 estados",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1588,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:08:09.183Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9572e7a6e538866ce542-b190d201933014c85def",
+              "file": "05-e2e-pwa-mobile-pom.spec.ts",
+              "line": 389,
+              "column": 3
+            },
+            {
+              "title": "TC-045 — Mostrar aviso claro cuando el celular no esta afiliado (HTTP 404)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1456,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:08:10.779Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9572e7a6e538866ce542-21f057f4c0ed984d16f1",
+              "file": "05-e2e-pwa-mobile-pom.spec.ts",
+              "line": 423,
+              "column": 3
+            },
+            {
+              "title": "TC-046 — Guiar al usuario sin crash cuando deniega permisos de camara en lector QR",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1497,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:08:12.243Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9572e7a6e538866ce542-24e7db1c04a195668ca2",
+              "file": "05-e2e-pwa-mobile-pom.spec.ts",
+              "line": 444,
+              "column": 3
+            },
+            {
+              "title": "TC-047 — Smoke Test: compartir comprobante por WhatsApp y correo exhibiendo estado real en todos los estados (CC-03)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2658,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:08:13.759Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9572e7a6e538866ce542-0323b0602a80924d8ac6",
+              "file": "05-e2e-pwa-mobile-pom.spec.ts",
+              "line": 467,
+              "column": 3
+            },
+            {
+              "title": "TC-053 — Bloquear confirmacion en modo avion (offline) sin encolar transacciones locales",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1449,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:08:16.423Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9572e7a6e538866ce542-54e1c83fcffc1f997950",
+              "file": "05-e2e-pwa-mobile-pom.spec.ts",
+              "line": 501,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "06-sbtm-exploratory-probes.spec.ts",
+      "file": "06-sbtm-exploratory-probes.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Suite 06 — Sesiones Exploratorias SBTM + Hipotesis SFDPOT (CH-01 a CH-04)",
+          "file": "06-sbtm-exploratory-probes.spec.ts",
+          "line": 16,
+          "column": 6,
+          "specs": [
+            {
+              "title": "SBTM-001 (CH-01) — Exploracion Concurrencia, Multiples Pendientes y Reversa Selectiva (HYP-01, HYP-05)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 52,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:08:17.908Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "98eea0df46216c23ab51-73c8e9b693e0a70a386f",
+              "file": "06-sbtm-exploratory-probes.spec.ts",
+              "line": 21,
+              "column": 3
+            },
+            {
+              "title": "SBTM-002 (CH-02) — Exploracion Teclado Aleatorio, Limpieza Parcial y Clonacion de Token (HYP-06, HYP-07)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 843,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:08:17.964Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "98eea0df46216c23ab51-b2524a27e7c50c0a4d7b",
+              "file": "06-sbtm-exploratory-probes.spec.ts",
+              "line": 64,
+              "column": 3
+            },
+            {
+              "title": "SBTM-003 (CH-03) — Exploracion QR Moneda USD 840 y Manipulacion DOM readonly (HYP-11, HYP-14)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1483,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:08:18.814Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "98eea0df46216c23ab51-664e0035ff3383834c20",
+              "file": "06-sbtm-exploratory-probes.spec.ts",
+              "line": 105,
+              "column": 3
+            },
+            {
+              "title": "SBTM-004 (CH-04) — Exploracion Viewport Pequeno, Logout Zero-PII Cache y Directorio (HYP-18, HYP-20)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1366,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T00:08:20.304Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "98eea0df46216c23ab51-035ab14385557f415180",
+              "file": "06-sbtm-exploratory-probes.spec.ts",
+              "line": 150,
+              "column": 3
+            }
+          ]
+        }
+      ]
     }
   ],
+  "errors": [],
   "stats": {
-    "startTime": "2026-12-16T23:52:08.776Z",
-    "duration": 1036.464,
-    "expected": 0,
+    "startTime": "2026-12-18T00:07:38.622Z",
+    "duration": 43756.229,
+    "expected": 57,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0

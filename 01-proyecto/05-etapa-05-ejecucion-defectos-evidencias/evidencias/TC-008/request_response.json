@@ -3,7 +3,7 @@
   "body": {
     "error_code": "DESTINO_BLOQUEADO",
     "message": "La cuenta destino esta bloqueada en CCE; saldo intacto.",
-    "correlation_id": "1ab5fac0-2039-428e-9dea-c103e2bd8c1d"
+    "correlation_id": "8418d966-3d32-4e6a-8069-0a2489c6ab9d"
   },
   "me": {
     "user_id": "usr_001",
@@ -17,6 +17,6 @@
     "hourly_payments_count": 0,
     "hourly_payments_limit": 40,
     "biometry_available": true,
-    "server_time_utc5": "2026-12-16T18:59:52-05:00"
+    "server_time_utc5": "2026-12-17T19:07:40-05:00"
   }
 }

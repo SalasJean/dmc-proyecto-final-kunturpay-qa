@@ -3,7 +3,7 @@
   "rExceed": {
     "error_code": "LIMITE_DIARIO_EXCEDIDO",
     "message": "Se supera el limite diario de S/ 2,000.00 (UTC-5).",
-    "correlation_id": "fb2d6071-3aff-4ff8-b955-0593f489f062"
+    "correlation_id": "02315dfb-9da2-4497-a7f9-61b26bd6f033"
   },
   "me": {
     "user_id": "usr_003",
@@ -17,6 +17,6 @@
     "hourly_payments_count": 1,
     "hourly_payments_limit": 40,
     "biometry_available": true,
-    "server_time_utc5": "2026-12-16T18:59:54-05:00"
+    "server_time_utc5": "2026-12-17T19:07:41-05:00"
   }
 }

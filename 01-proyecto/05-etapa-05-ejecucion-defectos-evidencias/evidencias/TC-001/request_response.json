@@ -1,16 +1,16 @@
 {
   "status": 200,
-  "elapsedMs": 13,
+  "elapsedMs": 12,
   "body": {
     "operation_code": "48291002",
-    "idempotency_key": "7527a699-8a7b-4a9b-a7c3-6d6882dcbf5d",
+    "idempotency_key": "00f18db2-90e8-4841-a70a-b0015ea48087",
     "status": "EXITOSA",
     "amount_pen": "100.00",
     "currency": "PEN",
     "channel": "P2P_CELULAR",
     "recipient_display": "Cesar M.",
     "destination_wallet": "Plin",
-    "timestamp_utc5": "2026-12-16T18:59:52-05:00",
+    "timestamp_utc5": "2026-12-17T19:07:39-05:00",
     "shareable_receipt": true
   },
   "me": {
@@ -25,6 +25,6 @@
     "hourly_payments_count": 1,
     "hourly_payments_limit": 40,
     "biometry_available": true,
-    "server_time_utc5": "2026-12-16T18:59:52-05:00"
+    "server_time_utc5": "2026-12-17T19:07:39-05:00"
   }
 }

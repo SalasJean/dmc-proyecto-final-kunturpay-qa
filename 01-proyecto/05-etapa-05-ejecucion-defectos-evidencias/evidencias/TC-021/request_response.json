@@ -5,6 +5,6 @@
   "b61": {
     "error_code": "OTP_EXPIRADO",
     "message": "Validacion 2FA fallida o OTP expirado.",
-    "correlation_id": "6f76f2d5-4f71-479c-841e-def8cd9b6f31"
+    "correlation_id": "71d1fd43-ede8-4f4d-8403-212baed60b72"
   }
 }

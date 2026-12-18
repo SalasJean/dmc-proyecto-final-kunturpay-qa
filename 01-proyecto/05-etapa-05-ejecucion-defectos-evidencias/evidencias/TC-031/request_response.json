@@ -2,11 +2,11 @@
   "bypass": {
     "error_code": "2FA_REQUERIDO",
     "message": "Se requiere biometria u OTP para montos >= S/ 300.00.",
-    "correlation_id": "2ebc2d8c-2802-4b3e-81fa-14caad4786ec"
+    "correlation_id": "d7ab79c6-6935-4923-9e35-f5375c8e9e11"
   },
   "idor": {
     "error_code": "ACCESO_NO_AUTORIZADO",
     "message": "No autorizado a operar sobre otra cuenta origen.",
-    "correlation_id": "7a1a410e-7160-407d-a3e2-89f667e77f55"
+    "correlation_id": "dbdfc2f8-f164-482a-a1a5-c0b2d26f40c9"
   }
 }

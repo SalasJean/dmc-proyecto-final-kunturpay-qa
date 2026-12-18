@@ -2,11 +2,11 @@
   "illegal1Body": {
     "error_code": "TRANSICION_ESTADO_INVALIDA",
     "message": "No se permite modificar una transaccion en estado terminal EXITOSA.",
-    "correlation_id": "df8798b1-8f73-46e2-8c54-21422af30682"
+    "correlation_id": "1d25e03d-b048-4295-a075-a422f6e90351"
   },
   "illegal2Body": {
     "error_code": "TRANSICION_ESTADO_INVALIDA",
     "message": "No se permite modificar una transaccion en estado terminal REVERSADA.",
-    "correlation_id": "d3f22595-8d67-4953-abad-7c8f3167c439"
+    "correlation_id": "d5e0b04f-0594-4e5a-aa22-0a9263501389"
   }
 }

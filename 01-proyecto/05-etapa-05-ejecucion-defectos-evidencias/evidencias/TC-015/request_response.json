@@ -4,7 +4,7 @@
     "body": {
       "error_code": "BLOQUEO_TEMPORAL_15M",
       "message": "Cuenta bloqueada temporalmente. Intente en 1 segundos.",
-      "correlation_id": "94496262-dee8-458e-9ebf-eb2681345c85",
+      "correlation_id": "a3df5829-18b5-46a1-999b-9fdf601d720e",
       "retry_after_seconds": 1
     }
   },

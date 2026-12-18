@@ -19,6 +19,7 @@ export default defineConfig({
   expect: { timeout: 8_000 },
   reporter: [
     ['list'],
+    ['html', { outputFolder: 'playwright-report', open: 'never' }],
     ['json', { outputFile: '../../01-proyecto/05-etapa-05-ejecucion-defectos-evidencias/playwright-results.json' }],
   ],
   use: {

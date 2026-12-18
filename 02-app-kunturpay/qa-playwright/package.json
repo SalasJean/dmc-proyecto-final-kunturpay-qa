@@ -7,7 +7,9 @@
     "test": "playwright test",
     "test:api": "playwright test tests/01-* tests/02-* tests/03-* tests/04-*",
     "test:e2e": "playwright test tests/05-* tests/06-*",
+    "report": "playwright show-report",
     "generate:ppt": "node helpers/generate-executive-ppt.ts",
+    "generate:rtm": "node helpers/capture-report-and-rtm.ts",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {

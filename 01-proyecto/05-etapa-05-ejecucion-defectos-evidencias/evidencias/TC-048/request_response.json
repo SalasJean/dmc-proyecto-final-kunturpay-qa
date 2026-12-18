@@ -4,7 +4,7 @@
   "b2": {
     "error_code": "IDEMPOTENCY_PAYLOAD_MISMATCH",
     "message": "Reutilizacion de Idempotency-Key con monto o payload distinto rechazada.",
-    "correlation_id": "cda0cf08-325d-4ef0-ba3e-3b16b01c9357"
+    "correlation_id": "bb06e29d-d1b0-426d-81a6-6a0d627baca7"
   },
   "me": {
     "user_id": "usr_001",
@@ -18,6 +18,6 @@
     "hourly_payments_count": 1,
     "hourly_payments_limit": 40,
     "biometry_available": true,
-    "server_time_utc5": "2026-12-16T18:59:53-05:00"
+    "server_time_utc5": "2026-12-17T19:07:40-05:00"
   }
 }

@@ -2,7 +2,7 @@
   "sqli": {
     "error_code": "CELULAR_FORMATO_INVALIDO",
     "message": "Formato de celular invalido (debe ser 9XXXXXXXX o +51).",
-    "correlation_id": "b0c3e187-70fd-4816-8470-da8b9686aaf8"
+    "correlation_id": "5ffe853b-b9c2-427c-8a80-d1190f876f19"
   },
   "idorTx": 403,
   "idorHist": 403

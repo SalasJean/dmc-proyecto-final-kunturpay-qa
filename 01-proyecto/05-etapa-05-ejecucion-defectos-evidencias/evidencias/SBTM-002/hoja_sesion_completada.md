@@ -6,5 +6,5 @@
 ## Hallazgos Verificados
 | ID | Tipo | Severidad | Defecto | Descripcion |
 | :--- | :---: | :---: | :---: | :--- |
-| FIND-02 | Validado OK | N/A | N/A | HYP-07: Al vencer 120s con 3 digitos ingresados, el teclado reorganizo (7450136298 -> 7386250419) y limpio el bufer parcial (filledDots=0). |
+| FIND-02 | Validado OK | N/A | N/A | HYP-07: Al vencer 120s con 3 digitos ingresados, el teclado reorganizo (1846023759 -> 3807645291) y limpio el bufer parcial (filledDots=0). |
 | FIND-03 | Validado OK | N/A | N/A | HYP-06: Token clonado en DEV-AND-002 fue rechazado en tiempo real con HTTP 403. |
